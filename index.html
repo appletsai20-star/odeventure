@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍎 蘋果和包子首爾追星之旅｜D&amp;E 15週年的冒險之旅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sj-blue: #0044AA;
+      --sj-blue-dark: #0038A8;
+      --sj-blue-light: #E6F2FF;
+      --sj-sky: #B8DAFF;
+      --dh-yellow: #FFD233;
+      --dh-yellow-soft: #FFF8DB;
+      --dh-yellow-dark: #FFC700;
+      --card-bg: #FFFFFF;
+      --text-main: #1A2B49;
+      --text-muted: #5A6E8C;
+      --border-soft: #D6E6FF;
+      --naver: #03C75A;
+      --radius-lg: 26px;
+      --radius-md: 20px;
+      --shadow-card: 0 8px 24px rgba(0, 68, 170, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 17px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 17px;
+      line-height: 1.8;
+      background: linear-gradient(180deg, #E6F2FF 0%, #F7FBFF 45%, #FFFDF2 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      font-variant-numeric: tabular-nums lining-nums;
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .num { font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0.02em; }
+
+    .bao-icon { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.22em; flex-shrink: 0; }
+    .bao-icon-lg { width: 34px; height: 34px; vertical-align: -6px; }
+
+    /* 頂部 Hero */
+    .hero {
+      background: linear-gradient(135deg, #0038A8 0%, #0044AA 55%, #2D82FF 100%);
+      color: #fff;
+      padding: 30px 20px 50px;
+      border-bottom-left-radius: 38px;
+      border-bottom-right-radius: 38px;
+      box-shadow: 0 10px 30px rgba(0, 56, 168, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%;
+      background: rgba(255, 210, 51, 0.18); top: -80px; right: -55px; pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1140px; margin: 0 auto; position: relative; z-index: 2;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .hero-left { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; flex: 1; min-width: 280px; }
+    .poster-box {
+      width: 100%; max-width: 240px; border-radius: 18px; position: relative;
+      background: rgba(255, 255, 255, 0.15); border: 2.5px dashed rgba(255, 210, 51, 0.85);
+      padding: 8px; text-align: center; transition: transform 0.2s;
+    }
+    .poster-box.has-img {
+      border: 3px solid #fff; padding: 4px; background: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      width: fit-content; height: auto; max-width: 240px;
+    }
+    .poster-box img {
+      width: auto; max-width: 100%; height: auto; max-height: 300px;
+      object-fit: contain; display: block; border-radius: 12px;
+    }
+    .poster-placeholder { padding: 26px 10px; color: #FFF8DB; font-size: 14px; font-weight: 700; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 210, 51, 0.22); border: 1.5px solid var(--dh-yellow); color: var(--dh-yellow);
+      padding: 6px 16px; border-radius: 999px; font-size: 14.5px; font-weight: 700; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0; font-size: clamp(26px, 4vw, 38px); font-weight: 900; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .hero-mascots {
+      display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(8px); padding: 14px 18px; border-radius: 26px; border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .mascot-slot { text-align: center; font-size: 13.5px; font-weight: 700; color: #FFFDF0; position: relative; }
+    .mascot-slot .mascot-img-box { width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; margin: 0 auto 4px; overflow: hidden; }
+    .mascot-slot .mascot-img-box img, .mascot-slot .mascot-img-box svg { width: 100%; height: 100%; object-fit: contain; }
+    .cutout-img { mix-blend-mode: screen; }
+
+    /* 導覽列 */
+    .toolbar { max-width: 1140px; margin: -24px auto 20px; padding: 0 16px; position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+    .tabs {
+      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 6px;
+      background: #fff; border-radius: 999px; box-shadow: var(--shadow-card); border: 2px solid var(--sj-sky); scrollbar-width: none; max-width: 100%;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { border: none; background: transparent; color: var(--sj-blue); padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit; }
+    .tab-btn.active { background: var(--sj-blue); color: #fff; }
+    .tab-btn.ledger-tab.active { background: var(--dh-yellow); color: #1A2B49; }
+    .action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tool-btn {
+      border: 2px solid var(--sj-blue); background: #fff; color: var(--sj-blue); border-radius: 999px;
+      padding: 8px 15px; font-size: 14.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+    }
+    .tool-btn.active-edit { background: var(--dh-yellow); border-color: var(--dh-yellow-dark); color: #1A2B49; }
+
+    .edit-banner {
+      display: none; max-width: 1140px; margin: 0 auto 14px; padding: 12px 18px; border-radius: 16px;
+      background: #FFF3B0; border: 1.5px solid #E0A800; color: #5C4200; font-size: 14.5px; font-weight: 700; text-align: center;
+    }
+    body.edit-mode .edit-banner { display: block; }
+    body.edit-mode [data-editable] { outline: 2px dashed var(--dh-yellow-dark); background: #FFFDF0; border-radius: 8px; padding: 2px 6px; cursor: text; }
+
+    .container { max-width: 1140px; margin: 0 auto 60px; padding: 0 16px; }
+    .page-panel { display: none; }
+    .page-panel.active { display: block; }
+
+    /* 卡片與橫幅 */
+    .card { background: var(--card-bg); border-radius: var(--radius-lg); padding: 24px 26px; margin-bottom: 22px; box-shadow: var(--shadow-card); border: 1.5px solid var(--border-soft); position: relative; }
+    .card-yellow { background: var(--dh-yellow-soft); border-color: var(--dh-yellow); }
+    .card-blue { background: var(--sj-blue-light); border-color: var(--sj-sky); }
+    .card-title { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 22px; font-weight: 900; color: var(--sj-blue-dark); padding-right: 70px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+
+    .theme-photo-wrap { text-align: center; margin-bottom: 20px; }
+    .theme-photo-banner {
+      position: relative; width: fit-content; max-width: 100%; margin: 0 auto; border-radius: var(--radius-lg);
+      overflow: hidden; border: 2.5px dashed var(--sj-sky); background: linear-gradient(135deg, #E6F2FF 0%, #FFF8DB 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 24px 28px; min-height: 120px; box-shadow: var(--shadow-card);
+    }
+    .theme-photo-banner.has-photo {
+      width: fit-content;
+      max-width: 100%;
+      padding: 0;
+      margin: 0 auto 20px;
+      border: 3px solid #fff;
+      background: transparent;
+      line-height: 0;
+    }
+    .theme-photo-banner.has-photo img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .illust-slot {
+      background: #F8FBFF; border: 2px dashed var(--sj-sky); border-radius: 18px; padding: 12px; min-height: 130px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; position: relative;
+    }
+    .illust-slot.has-photo {
+      padding: 4px; width: fit-content; height: auto; max-width: 100%;
+      border: 2.5px solid #fff; background: #fff; box-shadow: 0 6px 14px rgba(0,68,170,0.12); margin: 0 auto;
+    }
+    .illust-slot img {
+      width: auto; max-width: 100%; height: auto; max-height: 240px;
+      object-fit: contain; border-radius: 14px; display: block;
+    }
+    .illust-slot .il-cap { font-size: 13px; font-weight: 700; color: var(--sj-blue-dark); margin-top: 6px; }
+
+    .corner-mascot { position: absolute; right: 14px; top: -20px; width: 72px; height: 72px; z-index: 5; }
+    .corner-mascot img, .corner-mascot svg { width: 100%; height: 100%; object-fit: contain; }
+
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border-radius: 999px; font-size: 13.5px; font-weight: 700; background: var(--sj-blue-light); color: var(--sj-blue); }
+    .pill-yellow { background: #FFF0B3; color: #7A5800; }
+
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 4px; padding: 7px 14px; border-radius: 999px;
+      font-size: 14px; font-weight: 700; text-decoration: none; background: var(--sj-blue); color: #fff;
+      margin: 5px 5px 0 0; border: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-link.naver { background: var(--naver); color: #fff; }
+    .btn-link.review { background: var(--dh-yellow); color: #1A2B49; }
+    .btn-link.copy { background: var(--sj-blue-light); color: var(--sj-blue); border: 1px solid var(--sj-sky); }
+
+    /* 天氣：2 小時橫向捲軸時間軸 */
+    .weather-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 12px; }
+    .weather-box { background: linear-gradient(135deg, #F0F7FF 0%, #FFFFFF 100%); border: 1.5px solid var(--sj-sky); border-radius: 18px; padding: 16px; }
+    .weather-temp { font-size: 32px; font-weight: 900; color: var(--sj-blue); line-height: 1.1; }
+    .weather-outfit { margin: 10px 0 12px; padding: 10px 12px; border-radius: 12px; background: #FFF8DB; border: 1px solid #FFD233; color: #5C4200; font-size: 14.5px; font-weight: 700; }
+    .weather-timeline {
+      display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 10px;
+      scrollbar-width: thin; scrollbar-color: var(--sj-sky) transparent;
+    }
+    .w-slot {
+      min-width: 82px; flex-shrink: 0; background: #fff; border: 1.5px solid #D6E6FF; border-radius: 14px;
+      padding: 10px 8px; text-align: center; font-size: 13px; box-shadow: 0 2px 8px rgba(0,68,170,0.05);
+    }
+    .w-slot .w-time { font-weight: 900; color: var(--sj-blue-dark); }
+    .w-slot .w-icon { font-size: 20px; margin: 4px 0; }
+    .w-slot .w-temp { font-size: 16px; font-weight: 900; color: var(--sj-blue); }
+    .w-slot .w-app { font-size: 11.5px; color: var(--text-muted); }
+    .w-slot .w-rain { font-size: 11.5px; color: #214578; margin-top: 2px; }
+
+    /* 可拖曳行程 */
+    .dnd-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; padding: 10px 14px; background: #F4F9FF; border: 1.5px dashed var(--sj-sky); border-radius: 14px; font-size: 14.5px; color: var(--sj-blue-dark); }
+    .timeline { position: relative; padding-left: 28px; margin: 12px 0; }
+    .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 3px; background: linear-gradient(180deg, var(--sj-blue), var(--dh-yellow), var(--sj-sky)); border-radius: 3px; }
+    .t-item { position: relative; margin-bottom: 10px; background: #fff; border: 2px solid var(--border-soft); border-radius: var(--radius-md); padding: 16px 18px 16px 42px; box-shadow: 0 4px 12px rgba(0, 68, 170, 0.05); cursor: grab; display: flex; align-items: flex-start; gap: 16px; }
+    .t-item::before { content: ""; position: absolute; left: -26px; top: 22px; width: 14px; height: 14px; border-radius: 50%; background: var(--dh-yellow); border: 3px solid var(--sj-blue); }
+    .drag-handle { position: absolute; left: 12px; top: 16px; color: #8FB4E8; font-size: 20px; font-weight: 900; line-height: 1; user-select: none; }
+    .t-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .t-time { display: inline-block; background: var(--sj-blue); color: #fff; font-size: 15px; font-weight: 900; padding: 3px 12px; border-radius: 999px; }
+    .t-dur { font-size: 13.5px; font-weight: 700; color: #7A5800; background: #FFF0B3; padding: 2px 10px; border-radius: 999px; }
+    .move-btns { display: inline-flex; gap: 4px; }
+    .mv-btn { border: 1.5px solid var(--sj-sky); background: #F4F9FF; color: var(--sj-blue); border-radius: 8px; padding: 2px 8px; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+    .t-title { font-weight: 900; font-size: 18px; color: var(--sj-blue-dark); margin: 4px 0 6px; }
+    .t-desc { font-size: 15.5px; color: var(--text-main); margin: 0; white-space: pre-line; word-break: break-word; overflow-wrap: anywhere; }
+    .t-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .t-move {
+      margin: 0 0 18px 8px; padding: 10px 14px; border-radius: 13px; background: #F4F9FF;
+      border: 1.5px dashed #8EC0FF; font-size: 14.5px; color: #214578;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      white-space: pre-line; word-break: break-word; overflow-wrap: anywhere;
+    }
+    .t-highlight { background: linear-gradient(135deg, #0044AA, #2D82FF); color: #fff; border-color: #0038A8; }
+    .t-highlight .t-title { color: #fff; }
+    .t-highlight .t-desc { color: #E6F2FF; }
+    .t-highlight .t-time { background: #FFD233; color: #1A2B49; }
+
+    .t-item-photo-slot { width: 108px; height: 108px; flex-shrink: 0; border-radius: 16px; background: #F4F9FF; border: 2px dashed var(--sj-sky); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 6px; position: relative; overflow: hidden; }
+    .t-item-photo-slot.has-photo { padding: 0; width: auto; max-width: 180px; height: auto; min-width: 80px; border: 2.5px solid #fff; background: #fff; }
+    .t-item-photo-slot img { width: auto; max-width: 100%; height: auto; max-height: 240px; object-fit: contain; display: block; }
+    .t-item-body { flex: 1; min-width: 0; }
+
+    .time-edit-row { display: none; flex-wrap: wrap; gap: 8px; margin: 6px 0 8px; padding: 8px 10px; background: #FFFDF0; border: 1px dashed var(--dh-yellow-dark); border-radius: 10px; font-size: 13px; color: #5C4200; align-items: center; }
+    body.edit-mode .time-edit-row { display: flex; }
+    .time-edit-row input { width: 70px; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--sj-sky); font-family: inherit; }
+
+    .del-slot-btn {
+      display: none; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+      background: #FFE8EC; color: #C92A47; border: 1px solid #C92A47; border-radius: 999px;
+      font-size: 11px; font-weight: 700; padding: 2px 8px; cursor: pointer; z-index: 15; white-space: nowrap;
+    }
+    body.edit-mode .del-slot-btn { display: inline-block; }
+
+    /* 東海小照片圓圈（102px × 102px） */
+    .baby-sticker {
+      position: absolute; right: 12px; bottom: -18px; width: 102px; height: 102px; border-radius: 50%;
+      background: var(--dh-yellow-soft); border: 4px solid #fff; box-shadow: 0 6px 14px rgba(0, 68, 170, 0.22);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 28px; line-height: 1.1; overflow: hidden; z-index: 6;
+      cursor: pointer;
+    }
+    .baby-sticker img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .baby-sticker small { font-size: 12px; font-weight: 900; color: var(--sj-blue-dark); }
+
+    ol.step-list { margin: 8px 0 0; padding-left: 22px; }
+    ol.step-list li { margin-bottom: 4px; font-size: 15.5px; }
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table.styled-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 540px; }
+    table.styled-table th { background: var(--sj-blue-light); color: var(--sj-blue-dark); text-align: left; padding: 11px 13px; font-weight: 900; border-bottom: 2px solid var(--sj-sky); }
+    table.styled-table td { padding: 11px 13px; border-bottom: 1px solid #EAF2FF; vertical-align: top; word-break: break-word; }
+
+    .wrap-text { white-space: pre-line; word-break: break-word; overflow-wrap: anywhere; }
+
+    .check-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 12px; cursor: pointer; background: #F9FCFF; border: 1px solid #EAF2FF; font-size: 15.5px; }
+    .check-item-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+    .check-item input { width: 19px; height: 19px; accent-color: var(--sj-blue); }
+    .check-item.done span { text-decoration: line-through; color: var(--text-muted); }
+    .progress-wrap { background: #E6F2FF; border-radius: 999px; height: 14px; overflow: hidden; margin: 10px 0 18px; }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sj-blue), var(--dh-yellow)); }
+
+    .ledger-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .stat-box { border-radius: 20px; padding: 18px; text-align: center; border: 2px solid var(--border-soft); background: #fff; box-shadow: var(--shadow-card); }
+    .stat-box.blue { background: var(--sj-blue); color: #fff; border-color: var(--sj-blue-dark); }
+    .stat-box.yellow { background: var(--dh-yellow-soft); border-color: var(--dh-yellow); }
+    .stat-value { font-size: 26px; font-weight: 900; margin: 4px 0 2px; }
+    .ledger-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; align-items: end; }
+    .form-group label { display: block; font-size: 13.5px; font-weight: 700; color: var(--sj-blue-dark); margin-bottom: 4px; }
+    .form-group input, .form-group select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--sj-sky); font-family: inherit; font-size: 15px; }
+    .btn-primary { background: var(--sj-blue); color: #fff; border: none; padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; }
+    .del-btn { background: #FFE8EC; color: #C92A47; border: none; border-radius: 8px; padding: 5px 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+
+    /* 僅編輯模式顯示圖片控制列與拖曳提示工具列 */
+    .photo-ctrl-bar { position: absolute; top: 6px; right: 6px; display: inline-flex; gap: 4px; z-index: 12; background: rgba(0, 47, 122, 0.85); padding: 3px 5px; border-radius: 999px; }
+    body:not(.edit-mode) .photo-ctrl-bar,
+    body:not(.edit-mode) .poster-badge,
+    body:not(.edit-mode) .undo-btn-wrap,
+    body:not(.edit-mode) .dnd-toolbar { display: none !important; }
+    .photo-ctrl-btn { border: none; background: rgba(255,255,255,0.2); color: #fff; border-radius: 999px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .photo-ctrl-btn:hover { background: var(--dh-yellow); color: #1A2B49; }
+
+    body.edit-mode .overview-sortable > .card { outline: 2px dashed rgba(0,68,170,0.35); cursor: grab; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(10, 28, 60, 0.55); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #fff; border-radius: var(--radius-lg); padding: 24px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; border: 2px solid var(--sj-sky); }
+    .crop-stage-wrap { display: flex; justify-content: center; align-items: center; background: #EAF2FF; border: 2px dashed var(--sj-sky); border-radius: 18px; padding: 16px; margin: 12px 0; min-height: 240px; }
+    .crop-stage { position: relative; width: 260px; height: 260px; border: 3px solid var(--sj-blue); border-radius: 18px; overflow: hidden; cursor: grab; touch-action: none; background: #dce8f8; }
+    .crop-stage.is-circle { border-radius: 50%; }
+    .crop-stage.is-banner { width: 100%; max-width: 440px; height: 180px; }
+    .crop-stage img { position: absolute; left: 50%; top: 50%; max-width: 100%; max-height: 100%; user-select: none; pointer-events: none; }
+    .zoom-row { display: flex; align-items: center; gap: 10px; margin: 10px 0 14px; }
+    .zoom-row input[type="range"] { flex: 1; accent-color: var(--sj-blue); }
+    .toast { display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--sj-blue-dark); color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 14.5px; font-weight: 700; z-index: 200; }
+    footer { text-align: center; padding: 24px 16px 36px; color: var(--text-muted); font-size: 14.5px; border-top: 1px solid var(--border-soft); background: #fff; }
+  </style>
+</head>
+<body>
+  <input id="singleImgUpload" type="file" accept="image/png,image/jpeg,image/webp,image/*" style="display:none;" />
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="poster-box" id="posterBox" onclick="triggerImgUpload('poster')">
+          <div class="poster-placeholder">🖼️ 點擊放上<br /><strong>D&amp;E 15週年海報</strong></div>
+          <span class="poster-badge">更換海報</span>
+        </div>
+        <div>
+          <div class="hero-badge">💙 SUPER JUNIOR-D&amp;E 15th · <span class="num">2027/1/8（五）– 1/12（二）</span></div>
+          <h1><span>🍎 蘋果和</span><span class="bao-slot" data-size="lg"></span><span>包子首爾追星之旅</span></h1>
+        </div>
+      </div>
+      <div class="hero-mascots">
+        <div class="mascot-slot" onclick="triggerImgUpload('rabbit')">
+          <div class="mascot-img-box" data-mascot="rabbit"></div>拳擊兔 🥊
+        </div>
+        <div class="mascot-slot" onclick="triggerImgUpload('tiger')">
+          <div class="mascot-img-box" data-mascot="tiger"></div>海虎娃 🐯
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar">
+    <div class="tabs" id="tabBar">
+      <button class="tab-btn active" data-tab="overview">🏠 總覽</button>
+      <button class="tab-btn" data-tab="checklist">🎒 清單</button>
+      <button class="tab-btn" data-tab="day1">🌙 1/8 抵達夜</button>
+      <button class="tab-btn" data-tab="day2">🎤 1/9 D1演唱會</button>
+      <button class="tab-btn" data-tab="day3">🎤 1/10 D2演唱會</button>
+      <button class="tab-btn" data-tab="day4">🌊 1/11 木浦</button>
+      <button class="tab-btn" data-tab="day5">🚗 1/12 接送</button>
+      <button class="tab-btn ledger-tab" data-tab="ledger">💰 記帳與分帳</button>
+    </div>
+    <div class="action-btns">
+      <span class="undo-btn-wrap"><button class="tool-btn" id="undoBtn" title="復原上一步">↩️ 復原</button></span>
+      <button class="tool-btn" id="openMascotBtn">🧸 上傳娃娃圖</button>
+      <button class="tool-btn" id="toggleEditBtn">✏️ 編輯模式</button>
+      <button class="tool-btn" id="openSyncBtn">🔗 共編同步</button>
+    </div>
+  </nav>
+
+  <div class="edit-banner">✏️ 編輯模式已開啟：可修改文字、調整行程時間、刪減不需要的照片框、拖曳總覽與行程、上傳調整照片位置，按「復原」可退回上一步。</div>
+
+  <main class="container">
+    <!-- 總覽 -->
+    <section class="page-panel active" id="panel-overview">
+      <div class="theme-photo-wrap">
+        <div class="theme-photo-banner" data-imgkey="theme_overview" onclick="triggerImgUpload('theme_overview')" data-label="首頁橫幅主題照"></div>
+      </div>
+      <div class="overview-sortable" id="overviewSortable">
+        <div class="card card-yellow" data-ov-id="flight">
+          <h2 class="card-title">✈️ 航班資訊</h2>
+          <div class="table-wrap">
+            <table class="styled-table">
+              <thead><tr><th>航段</th><th>航班</th><th>日期</th><th>出發 → 抵達</th><th>備註</th></tr></thead>
+              <tbody>
+                <tr><td><strong>去程</strong></td><td><strong>IT602</strong></td><td>1/8（五）</td><td>桃園 T1 <strong>20:00</strong> → 仁川 T1 <strong>23:30</strong></td><td>建議 17:00–17:30 到 T1</td></tr>
+                <tr><td><strong>回程</strong></td><td><strong>IT603</strong></td><td>1/12（二）</td><td>仁川 T1 <strong>00:30</strong> → 桃園 T1 <strong>02:15</strong></td><td>等於 1/11 深夜出發</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" data-ov-id="weather">
+          <div class="corner-mascot" data-mascot="tiger" onclick="triggerImgUpload('tiger')"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <h2 class="card-title" style="margin:0;">🌤️ 每 2 小時天氣預報</h2>
+            <button class="tool-btn" id="refreshWeatherBtn">🔄 立即更新天氣</button>
+          </div>
+          <div class="weather-grid" id="weatherGrid"></div>
+          <p id="weatherMeta" style="font-size:13.5px; color:var(--text-muted); margin:6px 0 0;"></p>
+        </div>
+        <div class="card card-blue" data-ov-id="hotel">
+          <div class="corner-mascot" data-mascot="rabbit" onclick="triggerImgUpload('rabbit')"></div>
+          <h2 class="card-title">🏨 飯店｜SH首爾旅館</h2>
+          <p id="hotelAddr" data-editable="hotel-addr" style="font-weight:900; margin:0 0 4px;">서울특별시 마포구 양화로 175 (동교동 156-2) 마젤란21빌딩</p>
+          <p style="margin:0 0 8px; color:var(--text-muted);">英文地址：Magellan 21 building, 156-2 Donggyo-dong (175 Yanghwa-ro), Mapo-gu, Seoul 121-816</p>
+          <button class="btn-link copy" onclick="copyText('서울특별시 마포구 양화로 175 (동교동 156-2) 마젤란21빌딩\nMagellan 21 building, 156-2 Donggyo-dong (175 Yanghwa-ro), Mapo-gu, Seoul 121-816', '已複製飯店地址')">📋 複製地址</button>
+          <a class="btn-link naver" id="hotelNaverLink" target="_blank" rel="noopener" href="#">📍 NAVER Map</a>
+        </div>
+        <div class="card" data-ov-id="ktx-top">
+          <h2 class="card-title">🚄 KTX 資訊</h2>
+          <div class="table-wrap">
+            <table class="styled-table">
+              <thead><tr><th>區段</th><th>出發</th><th>抵達</th><th>備註</th></tr></thead>
+              <tbody>
+                <tr><td><strong>去程</strong></td><td><strong>06:29</strong> 龍山</td><td><strong>09:06</strong> 木浦</td><td>建議提早 20 分進站</td></tr>
+                <tr><td><strong>回程</strong></td><td><strong>16:57</strong> 木浦</td><td><strong>19:36</strong> 龍山</td><td>16:30 前回木浦站，接 AREX 往仁川 T1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 清單 -->
+    <section class="page-panel" id="panel-checklist">
+      <div class="card">
+        <div class="corner-mascot" data-mascot="rabbit" onclick="triggerImgUpload('rabbit')"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 class="card-title" style="margin:0;">🎒 必備清單</h2>
+          <span class="pill pill-yellow num" id="checkProgressText">0 / 0 (0%)</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="checkProgressBar"></div></div>
+        <h3 style="font-size:17px; color:var(--sj-blue-dark);">原本的清單</h3>
+        <div id="checklistOriginal" class="grid-2"></div>
+        <h3 style="font-size:17px; color:var(--sj-blue-dark); margin-top:16px;">建議再補</h3>
+        <div id="checklistExtra" class="grid-2"></div>
+        <h3 style="font-size:17px; color:var(--sj-blue-dark); margin-top:16px;">自訂項目</h3>
+        <div id="checklistCustom" class="grid-2"></div>
+        <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="newCheckInput" placeholder="新增自訂項目" style="flex:1; min-width:200px; padding:10px 14px; border-radius:12px; border:1.5px solid var(--sj-sky); font-family:inherit;" />
+          <button class="btn-primary" id="addCheckBtn">＋ 新增項目</button>
+          <button class="tool-btn" id="resetCheckBtn">🔄 重置勾選</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1/8 -->
+    <section class="page-panel" id="panel-day1">
+      <div class="theme-photo-wrap">
+        <div class="theme-photo-banner" data-imgkey="theme_day1" onclick="triggerImgUpload('theme_day1')" data-label="第一天主題照"></div>
+      </div>
+      <div class="card card-blue">
+        <div class="corner-mascot" data-mascot="tiger" onclick="triggerImgUpload('tiger')"></div>
+        <h2 class="card-title">🌙 1/8 抵達夜 → 1/9 凌晨</h2>
+        <div class="dnd-toolbar">
+          <span>💡 拖曳調整順序，後續時間自動重算</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="tool-btn" onclick="restorePhotos('day1')">＋ 恢復照片框</button>
+            <button class="tool-btn" onclick="resetItinerary('day1')">↺ 還原預設順序</button>
+          </div>
+        </div>
+        <div class="timeline" id="timeline-day1"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">🛂 入境步驟</h2>
+        <ol class="step-list">
+          <li>下飛機走 Arrivals，排外國人隊伍完成指紋與拍照</li>
+          <li>領行李後前往 1 樓 3B 站牌買 N6002 票（₩17,000）</li>
+          <li>搭乘 N6002 至弘大入口站，步行前往 SH首爾旅館</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2 class="card-title">🔁 N6002 客滿備案 A–C</h2>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead><tr><th>方案</th><th>發車／下車</th><th>估計總花費</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A. N6002（原計畫）</strong><br /><small>站牌 1 樓 3B</small></td><td>01:00 或 01:40 發車，約 45 分到弘大，直達不用轉乘</td><td><strong>₩17,000</strong>（約 NT$375）</td></tr>
+              <tr><td><strong>B. N6701 → 麻浦站</strong><br /><small>站牌 6A</small></td><td>01:40 發車，50 分到麻浦站，約 02:30 下車</td><td>車票 ₩18,000＋計程車約 ₩7,000–9,000＝約 <strong>₩25,000–27,000</strong>（約 NT$550–595）</td></tr>
+              <tr><td><strong>C. 機場直接搭計程車</strong></td><td>隨時可走</td><td>約 <strong>₩85,000–95,000</strong>（約 NT$1,870–2,090）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1/9 -->
+    <section class="page-panel" id="panel-day2">
+      <div class="theme-photo-wrap">
+        <div class="theme-photo-banner" data-imgkey="theme_day2" onclick="triggerImgUpload('theme_day2')" data-label="第二天主題照"></div>
+      </div>
+      <div class="card">
+        <div class="corner-mascot" data-mascot="rabbit" onclick="triggerImgUpload('rabbit')"></div>
+        <h2 class="card-title">🎤 1/9 CONCERT DAY 1</h2>
+        <div class="dnd-toolbar">
+          <span>💡 拖曳調整順序，編輯模式可改時間與「離開漢南洞」自動連動</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="tool-btn" onclick="restorePhotos('day2')">＋ 恢復照片框</button>
+            <button class="tool-btn" onclick="resetItinerary('day2')">↺ 還原預設順序</button>
+          </div>
+        </div>
+        <div class="timeline" id="timeline-day2"></div>
+      </div>
+      <div class="card" id="seongsu-lunch-list">
+        <h2 class="card-title">🍽️ 聖水洞午餐候選表</h2>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead><tr><th>店家</th><th>營業時間</th><th>預約</th><th>推薦菜色</th><th>連結</th></tr></thead>
+            <tbody id="seongsuLunchTbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card card-yellow" id="hongdae-late-day2">
+        <h2 class="card-title">🍜 1/9 弘大深夜宵夜候選表（23:00 後）</h2>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead><tr><th>店家</th><th>營業時間</th><th>推薦餐點</th><th>連結</th></tr></thead>
+            <tbody id="day2LateTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1/10 -->
+    <section class="page-panel" id="panel-day3">
+      <div class="theme-photo-wrap">
+        <div class="theme-photo-banner" data-imgkey="theme_day3" onclick="triggerImgUpload('theme_day3')" data-label="第三天主題照"></div>
+      </div>
+      <div class="card">
+        <div class="corner-mascot" data-mascot="tiger" onclick="triggerImgUpload('tiger')"></div>
+        <h2 class="card-title">🎤 1/10 CONCERT DAY 2</h2>
+        <div class="dnd-toolbar">
+          <span>💡 拖曳調整順序，後續時間自動重算</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="tool-btn" onclick="restorePhotos('day3')">＋ 恢復照片框</button>
+            <button class="tool-btn" onclick="resetItinerary('day3')">↺ 還原預設順序</button>
+          </div>
+        </div>
+        <div class="timeline" id="timeline-day3"></div>
+      </div>
+      <div class="card" id="yeonnam-brunch-list">
+        <h2 class="card-title">🥐 延南洞早午餐推薦</h2>
+        <p style="margin:0 0 10px;">
+          <a class="btn-link review" target="_blank" rel="noopener" href="https://app.catchtable.co.kr/ct/search/total?keyword=%ED%99%8D%EB%8C%80%20%EB%B8%8C%EB%9F%B0%EC%B9%98">🏆 弘大早午餐 TOP10（CatchTable）</a>
+          <a class="btn-link naver" id="yeonnamNaverAll" target="_blank" rel="noopener" href="#">📍 NAVER 搜尋弘大／延南洞早午餐</a>
+        </p>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead><tr><th>店家</th><th>營業時間</th><th>推薦</th><th>連結</th></tr></thead>
+            <tbody id="yeonnamBrunchTbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card card-yellow" id="mangwon-market-list">
+        <h2 class="card-title">🍢 望遠市場小吃價目表</h2>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead><tr><th>攤位</th><th>營業時間</th><th>價格</th><th>備註</th></tr></thead>
+            <tbody>
+              <tr><td><strong>우이락</strong></td><td>11:30–21:00</td><td>₩11,000–12,000</td><td>辣椒天婦羅</td></tr>
+              <tr><td><strong>훈훈호떡</strong></td><td>11:00–20:30</td><td>₩1,500–2,000</td><td>黑糖餅</td></tr>
+              <tr><td><strong>큐스닭강정</strong></td><td>10:00–21:00</td><td>₩4,000</td><td>甜辣炸雞</td></tr>
+              <tr><td><strong>망원떡갈비</strong></td><td>10:30–21:00</td><td>₩12,000</td><td>韓式肉餅</td></tr>
+              <tr><td><strong>망원수제고로케</strong></td><td>09:30–20:30</td><td>₩1,000–1,500</td><td>手工可樂餅</td></tr>
+              <tr><td><strong>바삭마차</strong></td><td>11:00–20:30</td><td>₩4,000–6,000</td><td>炸豬排</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card card-blue" id="hongdae-want-eat">
+        <h2 class="card-title">🍓 其他弘大想吃</h2>
+        <ul id="wantEatList" style="margin:0; padding-left:22px;"></ul>
+      </div>
+      <div class="card card-yellow" id="hongdae-late-day3">
+        <h2 class="card-title">🍲 1/10 弘大晚餐與宵夜候選表（21:00 後）</h2>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead><tr><th>店家</th><th>營業時間</th><th>推薦餐點</th><th>連結</th></tr></thead>
+            <tbody id="day3LateTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1/11 -->
+    <section class="page-panel" id="panel-day4">
+      <div style="text-align:center; margin-bottom:12px;">
+        <span style="font-size:20px; font-weight:900; padding:10px 24px; background:#FFF8DB; border:2px solid #FFD233; border-radius:999px; color:#7A5800; display:inline-flex; align-items:center; gap:6px;">☀️ 東海小時候的木浦・溫暖的海 🌊</span>
+      </div>
+      <div class="theme-photo-wrap">
+        <div class="theme-photo-banner" data-imgkey="theme_day4" onclick="triggerImgUpload('theme_day4')" data-label="第四天主題照"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">🚄 KTX 班次表</h2>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead><tr><th>區段</th><th>出發</th><th>抵達</th><th>說明</th></tr></thead>
+            <tbody>
+              <tr><td><strong>去程</strong></td><td><strong>06:29</strong> 龍山</td><td><strong>09:06</strong> 木浦</td><td>龍山 → 木浦</td></tr>
+              <tr><td><strong>回程</strong></td><td><strong>16:57</strong> 木浦</td><td><strong>19:36</strong> 龍山</td><td>木浦 → 龍山</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">🗺️ 木浦行程方位路線圖</h2>
+        <svg viewBox="0 0 760 220" style="width:100%; height:auto; background:#F4F9FF; border-radius:16px; border:1.5px solid #B8DAFF;">
+          <line x1="70" y1="70" x2="210" y2="60" stroke="#0044AA" stroke-width="3" stroke-dasharray="6,4"/>
+          <line x1="210" y1="60" x2="360" y2="80" stroke="#0044AA" stroke-width="3" stroke-dasharray="6,4"/>
+          <line x1="360" y1="80" x2="500" y2="120" stroke="#0044AA" stroke-width="3" stroke-dasharray="6,4"/>
+          <line x1="500" y1="120" x2="640" y2="100" stroke="#0044AA" stroke-width="3" stroke-dasharray="6,4"/>
+          <line x1="640" y1="100" x2="640" y2="175" stroke="#0044AA" stroke-width="3" stroke-dasharray="6,4"/>
+          <line x1="640" y1="175" x2="430" y2="180" stroke="#0044AA" stroke-width="3" stroke-dasharray="6,4"/>
+          <circle cx="70" cy="70" r="14" fill="#FFD233" stroke="#0038A8" stroke-width="2.5"/><text x="70" y="75" text-anchor="middle" font-size="13" font-weight="900">1</text><text x="70" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#1A2B49">連洞國小</text>
+          <text x="140" y="52" text-anchor="middle" font-size="9.5" fill="#214578">1.1km / ₩5,000(NT$110)</text>
+          <circle cx="210" cy="60" r="14" fill="#FFD233" stroke="#0038A8" stroke-width="2.5"/><text x="210" y="65" text-anchor="middle" font-size="13" font-weight="900">2</text><text x="210" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#1A2B49">社區街道</text>
+          <text x="285" y="58" text-anchor="middle" font-size="9.5" fill="#214578">1.4km / ₩5,500(NT$120)</text>
+          <circle cx="360" cy="80" r="14" fill="#FFD233" stroke="#0038A8" stroke-width="2.5"/><text x="360" y="85" text-anchor="middle" font-size="13" font-weight="900">3</text><text x="360" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#1A2B49">東部市場</text>
+          <text x="435" y="88" text-anchor="middle" font-size="9.5" fill="#214578">2.1km / ₩7,000(NT$155)</text>
+          <circle cx="500" cy="120" r="14" fill="#FFD233" stroke="#0038A8" stroke-width="2.5"/><text x="500" y="125" text-anchor="middle" font-size="13" font-weight="900">4</text><text x="500" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#1A2B49">老城區甜點</text>
+          <text x="572" y="96" text-anchor="middle" font-size="9.5" fill="#214578">1.2km / ₩5,200(NT$115)</text>
+          <circle cx="640" cy="100" r="14" fill="#FFD233" stroke="#0038A8" stroke-width="2.5"/><text x="640" y="105" text-anchor="middle" font-size="13" font-weight="900">5</text><text x="640" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#1A2B49">德仁高中</text>
+          <text x="698" y="142" text-anchor="middle" font-size="10.5" fill="#214578">步行500m / 7分</text>
+          <circle cx="640" cy="175" r="14" fill="#0044AA" stroke="#fff" stroke-width="2.5"/><text x="640" y="180" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">6</text><text x="640" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#1A2B49">木浦海上纜車</text>
+          <text x="535" y="168" text-anchor="middle" font-size="9.5" fill="#214578">1.5km / ₩6,000(NT$130)</text>
+          <circle cx="430" cy="180" r="14" fill="#0044AA" stroke="#fff" stroke-width="2.5"/><text x="430" y="185" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">7</text><text x="430" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#1A2B49">大班洞 201 → 木浦站 (₩8,000–10,000 / NT$175–220)</text>
+        </svg>
+      </div>
+      <div class="card card-blue">
+        <div class="corner-mascot" data-mascot="tiger" onclick="triggerImgUpload('tiger')"></div>
+        <h2 class="card-title">🌊 1/11 木浦行程</h2>
+        <div class="dnd-toolbar">
+          <span>💡 拖曳調整順序，後續時間自動重算</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="tool-btn" onclick="restorePhotos('day4')">＋ 恢復照片框</button>
+            <button class="tool-btn" onclick="resetItinerary('day4')">↺ 還原預設順序</button>
+          </div>
+        </div>
+        <div class="timeline" id="timeline-day4"></div>
+      </div>
+      <div class="card card-yellow">
+        <h2 class="card-title">🦀 木浦醬蟹備案</h2>
+        <p class="wrap-text" style="margin:0;"><strong>市集食堂 下堂店（週一有開）장터 하당점</strong>
+통일대로75번길 25，061-285-1888
+營業時間：11:00–21:00（午餐最後點餐 15:00、15:30–17:00 休息，週末無休息），週二休。
+推薦：蟹肉拌醬（꽃게살）2 人份約 ₩30,000（約 NT$660）。
+交通：從老城區搭計程車約 ₩9,000–12,000（約 NT$200–265），車程約 20 分。</p>
+        <div style="margin-top:8px;">
+          <a class="btn-link naver" id="mokpoCrabLink" target="_blank" rel="noopener" href="#">📍 NAVER 路線：老城區 → 下堂店</a>
+        </div>
+      </div>
+      <div class="card card-blue">
+        <h2 class="card-title">✈️ 回程到機場（龍山 → 仁川 T1）</h2>
+        <ol class="step-list">
+          <li>16:30 前回到木浦站</li>
+          <li>搭 16:57 KTX 往龍山（19:36 到）</li>
+          <li>龍山轉 1 號線到首爾站，再搭 AREX 直達車到「인천공항1터미널」</li>
+          <li>約 21:15–21:30 到 T1，找 IT603 櫃檯（00:30 起飛）</li>
+          <li>注意：行李早上放龍山站置物櫃，晚上取回。</li>
+        </ol>
+        <div style="margin-top:8px;">
+          <a class="btn-link naver" id="returnAirportLink" target="_blank" rel="noopener" href="#">📍 NAVER 路線：龍山 → 仁川 T1</a>
+          <a class="btn-link review" target="_blank" rel="noopener" href="https://www.arex.or.kr/">🚄 AREX 官網時刻表</a>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">🎨 備案一：西山洞壁畫村</h2>
+          <div class="illust-slot" data-imgkey="mokpo_b1" onclick="triggerImgUpload('mokpo_b1')" data-label="西山洞壁畫村照片"></div>
+          <p style="margin:6px 0;">해안로127번길 14-2（延熙小舖）</p>
+          <a class="btn-link naver" id="mokpoB1Link" target="_blank" rel="noopener" href="#">NAVER 地圖</a>
+        </div>
+        <div class="card card-yellow">
+          <h2 class="card-title">☕ 備案二：加比 1935</h2>
+          <div class="illust-slot" data-imgkey="mokpo_b2" onclick="triggerImgUpload('mokpo_b2')" data-label="加比 1935 照片"></div>
+          <p style="margin:6px 0;">전남 목포시 해안로 173</p>
+          <a class="btn-link naver" id="mokpoB2Link" target="_blank" rel="noopener" href="#">NAVER 地圖</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">✨ 其他木浦推薦景點</h2>
+        <div class="grid-3">
+          <div class="illust-slot has-photo" style="padding:8px;">
+            <svg viewBox="0 0 240 130" style="width:100%;height:130px;border-radius:14px;background:#E6F2FF;">
+              <line x1="15" y1="35" x2="225" y2="65" stroke="#0044AA" stroke-width="3"/>
+              <rect x="95" y="52" width="50" height="36" rx="10" fill="#FF4D6D" stroke="#003388" stroke-width="2.5"/>
+              <text x="120" y="114" text-anchor="middle" font-size="14" font-weight="900" fill="#003388">🚡 木浦海上纜車</text>
+            </svg>
+          </div>
+          <div class="illust-slot has-photo" style="padding:8px;">
+            <svg viewBox="0 0 240 130" style="width:100%;height:130px;border-radius:14px;background:#FFF8D9;">
+              <path d="M60 100 L85 45 L120 75 L155 42 L180 100 Z" fill="#8FAADC" stroke="#003388" stroke-width="3"/>
+              <text x="120" y="118" text-anchor="middle" font-size="14" font-weight="900" fill="#003388">🗿 笠岩</text>
+            </svg>
+          </div>
+          <div class="illust-slot has-photo" style="padding:8px;">
+            <svg viewBox="0 0 240 130" style="width:100%;height:130px;border-radius:14px;background:#F0F7FF;">
+              <rect x="55" y="34" width="130" height="58" rx="8" fill="#FFFFFF" stroke="#0044AA" stroke-width="3"/>
+              <polygon points="48,36 120,16 192,36" fill="#0044AA"/>
+              <text x="120" y="114" text-anchor="middle" font-size="14" font-weight="900" fill="#003388">🏛️ 近代歷史館</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1/12 -->
+    <section class="page-panel" id="panel-day5">
+      <div class="card card-blue">
+        <h2 class="card-title">🚗 1/12 機場接送｜IT603</h2>
+        <div class="table-wrap">
+          <table class="styled-table">
+            <tr><th>訂單編號</th><td><code>ARJU261212556FG</code></td></tr>
+            <tr><th>查詢簡碼</th><td><code>GR7434</code></td></tr>
+            <tr><th>預約時間</th><td><strong>2027-01-12 02:15</strong></td></tr>
+            <tr><th>司機／電話</th><td><strong>李鎮南</strong>　<code>0902316711</code></td></tr>
+            <tr><th>車輛／車資</th><td><code>REC-3211</code>（白）／<strong>$999</strong> 現金</td></tr>
+            <tr><th>店家連結</th><td><a class="btn-link" target="_blank" rel="noopener" href="https://airportfrstcar.com/zh-TW/Member">🔗 查詢預約</a></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 記帳 -->
+    <section class="page-panel" id="panel-ledger">
+      <div class="ledger-summary">
+        <div class="stat-box blue"><div>總花費</div><div class="stat-value" id="sumTotalTwd">NT$ 0</div><div id="sumTotalKrw">₩ 0</div></div>
+        <div class="stat-box yellow"><div>🍎 蘋果先付</div><div class="stat-value" id="sumAppleTwd">NT$ 0</div><div id="sumAppleKrw">₩ 0</div></div>
+        <div class="stat-box yellow"><div><span class="bao-slot"></span> 包子先付</div><div class="stat-value" id="sumBaoTwd">NT$ 0</div><div id="sumBaoKrw">₩ 0</div></div>
+        <div class="stat-box"><div>💸 分帳結算</div><div class="stat-value" id="settleText" style="font-size:19px;">目前扯平 ✨</div><div id="perPersonText"></div></div>
+      </div>
+      <div class="card card-yellow">
+        <form class="ledger-form" id="expenseForm">
+          <div class="form-group"><label>日期</label><input type="date" id="expDate" value="2027-01-08" required /></div>
+          <div class="form-group"><label>項目</label><input type="text" id="expTitle" required /></div>
+          <div class="form-group"><label>分類</label><select id="expCat"><option>🍽️ 餐飲</option><option>🚇 交通</option><option>🛍️ 購物</option><option>🎫 門票/追星</option></select></div>
+          <div class="form-group"><label>韓幣 (₩)</label><input type="number" id="expKrw" min="0" required /></div>
+          <div class="form-group"><label>付款人</label><select id="expPayer"><option value="apple">🍎 蘋果</option><option value="bao">包子</option></select></div>
+          <div class="form-group"><label>分帳</label><select id="expSplit"><option value="split">兩人均分</option><option value="appleOnly">蘋果個人</option><option value="baoOnly">包子個人</option></select></div>
+          <div class="form-group"><button type="submit" class="btn-primary" style="width:100%;">新增</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="styled-table">
+            <thead><tr><th>日期</th><th>項目</th><th>分類</th><th>韓幣</th><th>台幣</th><th>付款人</th><th>分帳</th><th>操作</th></tr></thead>
+            <tbody id="expenseTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 上傳娃娃 Modal -->
+  <div class="modal-backdrop" id="mascotModal">
+    <div class="modal-box">
+      <h2 class="card-title">🧸 娃娃圖片</h2>
+      <div class="grid-2">
+        <button class="btn-primary" onclick="triggerImgUpload('rabbit')">拳擊兔 🥊</button>
+        <button class="btn-primary" onclick="triggerImgUpload('tiger')">海虎娃 🐯</button>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="tool-btn" id="toggleCutoutBtn">✨ 切換海虎娃去黑底模式</button>
+      </div>
+      <div style="margin-top:14px; text-align:right;"><button class="tool-btn" id="closeMascotBtn">關閉</button></div>
+    </div>
+  </div>
+
+  <!-- 共編 Modal -->
+  <div class="modal-backdrop" id="syncModal">
+    <div class="modal-box">
+      <h2 class="card-title">🔗 共編同步</h2>
+      <button class="btn-primary" id="exportCodeBtn">📋 複製同步碼</button>
+      <textarea id="syncTextarea" style="width:100%; height:110px; margin:10px 0;"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="tool-btn" id="closeSyncBtn">關閉</button>
+        <button class="btn-primary" id="importCodeBtn">📥 匯入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 照片調整 Modal -->
+  <div class="modal-backdrop" id="photoAdjustModal">
+    <div class="modal-box">
+      <h2 class="card-title">🎯 調整照片位置與縮放</h2>
+      <div class="crop-stage-wrap"><div class="crop-stage" id="cropStage"><img id="cropPreviewImg" src="" alt="" /></div></div>
+      <div class="zoom-row">
+        <button type="button" class="tool-btn" id="zoomOutBtn">－</button>
+        <input type="range" id="zoomRange" min="0.5" max="3" step="0.05" value="1" />
+        <button type="button" class="tool-btn" id="zoomInBtn">＋</button>
+        <span id="zoomValText">1.00x</span>
+      </div>
+      <div style="display:flex; justify-content:space-between;">
+        <button type="button" class="tool-btn" id="resetPosBtn">↺ 還原</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="tool-btn" id="cancelAdjustBtn">取消</button>
+          <button type="button" class="btn-primary" id="saveAdjustBtn">儲存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已儲存</div>
+  <footer>🍎 蘋果和 <span class="bao-slot"></span> 包子首爾追星之旅</footer>
+
+  <script>
+    var NAVER_BASE = "https://map.naver.com/p/search/";
+    var NAVER_BLOG = "https://search.naver.com/search.naver?query=";
+    function naverUrl(q) { return NAVER_BASE + encodeURIComponent(q); }
+    function naverReviewUrl(q) { return NAVER_BLOG + encodeURIComponent(q); }
+
+    window._memImgs = {};
+
+    function getBaoSvg(sizeClass) {
+      var cls = sizeClass ? "bao-icon " + sizeClass : "bao-icon";
+      return '<svg class="' + cls + '" viewBox="0 0 64 64"><path d="M32 10 C15 10 6 24 6 39 C6 50 14 54 32 54 C50 54 58 50 58 39 C58 24 49 10 32 10 Z" fill="#FFFFFF" stroke="#0038A8" stroke-width="3.2"/><circle cx="24" cy="36" r="2.7" fill="#1A2B49"/><circle cx="40" cy="36" r="2.7" fill="#1A2B49"/></svg>';
+    }
+    var DEFAULT_RABBIT_SVG = '<svg viewBox="0 0 120 130"><circle cx="60" cy="56" r="28" fill="#FFE0E8" stroke="#0038A8" stroke-width="3.5"/><circle cx="48" cy="64" r="4" fill="#0044AA"/><circle cx="72" cy="64" r="4" fill="#0044AA"/><rect x="38" y="84" width="44" height="28" rx="8" fill="#FFF" stroke="#0038A8" stroke-width="3"/></svg>';
+    var DEFAULT_TIGER_SVG = '<svg viewBox="0 0 120 130"><circle cx="60" cy="56" r="30" fill="#FFD233" stroke="#0038A8" stroke-width="3.5"/><circle cx="46" cy="53" r="5" fill="#1A2B49"/><circle cx="74" cy="53" r="5" fill="#1A2B49"/><rect x="36" y="84" width="48" height="28" rx="8" fill="#0044AA" stroke="#0038A8" stroke-width="3"/></svg>';
+
+    var IMG_KEY_PREFIX = "de15_img_v7_";
+    var POS_KEY_PREFIX = "de15_imgpos_v7_";
+    var DATA_KEY = "de15_data_v10";
+    var DEFAULT_THEME_PHOTOS = {
+      theme_overview: "IMG_8641.JPG",
+      theme_day1: "IMG_8669.jpg",
+      theme_day2: "IMG_8668.JPG",
+      theme_day3: "IMG_8670.jpg",
+      theme_day4: "IMG_8671.jpg"
+    };
+
+    var DEFAULT_ITINERARIES = {
+      day1: {
+        startMin: 23 * 60 + 30,
+        items: [
+          { id: "d1-1", title: "抵達仁川機場 T1", desc: "・入境與領行李\n・前往 1F 3B 站牌買 N6002 票", stayMin: 60, moveMin: 15, moveLabel: "🚶 步行至 3B（約 150m / 3 分）", naverQuery: "인천공항 1터미널" },
+          { id: "d1-2", title: "搭乘 N6002 夜間巴士", desc: "・直達弘大入口站\n・約 45 分鐘", stayMin: 45, moveMin: 10, moveLabel: "🚶 步行前往飯店（約 400m / 6 分）", naverQuery: "홍대입구역" },
+          { id: "d1-3", title: "SH首爾旅館 Check-in", desc: "・서울특별시 마포구 양화로 175", stayMin: 30, moveMin: 0, moveLabel: "", naverQuery: "마젤란21빌딩" }
+        ]
+      },
+      day2: {
+        startMin: 7 * 60,
+        items: [
+          { id: "d2-1", title: "☕ HARU COFFEE HOUSE & Tempus 快閃店", desc: "・서울 성동구 성수이로7길 32 1층\n・Tempus 快閃店（HARU 2F）", stayMin: 90, moveMin: 15, moveLabel: "🚶 步行至漢江＋首爾林（約 15 分）", naverQuery: "하루커피하우스 성수" },
+          { id: "d2-2", title: "🌳 漢江＋首爾林散步", desc: "・輕鬆散步拍照", stayMin: 60, moveMin: 15, moveLabel: "🚶 步行回聖水洞（約 15 分）", naverQuery: "서울숲" },
+          { id: "d2-3", title: "🛍️ 聖水洞逛街+午餐", desc: "・聖水魚餅、LOE 香水、Olive Young\n・約 12:30 結束，午餐參考下方名單", stayMin: 135, moveMin: 20, moveLabel: "🚕 計程車：聖水 → 漢南洞約 ₩9,000–13,000（約 NT$200–290）", naverQuery: "성수동", anchorHref: "#seongsu-lunch-list", anchorText: "🍽️ 聖水午餐名單" },
+          { id: "d2-4", title: "🚶 漢南洞逛街", desc: "1. 聖水站搭 2 號線內環到「新堂」站（約 12 分），轉 6 號線往應岩／孔德方向\n2. 6 號線在「漢江鎮站」下車（約 8 分），總共約 30 分，走 3 號出口\n3. 沿梨泰院路走：AMOMENTO（梨泰院路 242 號 2 樓）\n4. 往梨泰院路54街：Gijun（기준，54길 19 號 2 樓）\n5. 現代 Card Music Library（梨泰院路 246，週二至週六 12:00–21:00，週一休）\n6. 漢江鎮站附近也有藝廊與咖啡廳，邊走邊逛\n計程車：聖水 → 漢南洞約 ₩9,000–13,000（NT$200–290，估）", stayMin: 60, moveMin: 135, isHannamExit: true, moveLabel: "離開漢南洞", naverQuery: "한강진역 3번출구" },
+          { id: "d2-5", title: "🎤 D&E 15th 演唱會 DAY 1", desc: "・18:00 – 21:00\n・散場：約 21:00 開始", stayMin: 180, moveMin: 60, moveLabel: "🚌 22:00 搭包車回弘大（約 22:55–23:15 抵達）", highlight: true, naverQuery: "인스파이어 아레나" },
+          { id: "d2-6", title: "🍜 弘大深夜宵夜（23:00 後）", desc: "・參考下方「1/9 弘大深夜宵夜候選表」", stayMin: 60, moveMin: 0, moveLabel: "", naverQuery: "홍대입구역", anchorHref: "#hongdae-late-day2", anchorText: "🍜 宵夜候選表" }
+        ]
+      },
+      day3: {
+        startMin: 9 * 60,
+        items: [
+          { id: "d3-1", title: "🥐 延南洞早午餐", desc: "・參考下方延南洞早午餐名單與 CatchTable TOP10", stayMin: 60, moveMin: 10, moveLabel: "🚶 步行至京義線林蔭道（回弘大站約 10 分 / 🚕 ₩4,800–6,000，約 NT$105–130）", naverQuery: "연남동 브런치", anchorHref: "#yeonnam-brunch-list", anchorText: "🥐 早午餐名單" },
+          { id: "d3-2", title: "🌳 京義線林蔭道散步", desc: "・從弘大入口站 3 號出口出來\n・往北走進京義線林蔭道（延南洞段「연트럴파크」）\n・沿著步道直走，兩側有咖啡廳、餐廳，走約 20–30 分到延南洞深處\n・原路或換巷子走回弘大站\n・整條公園長約 6.3 公里（龍山到延南洞）。1 月偏冷，建議走半小時、進咖啡廳取暖。", stayMin: 30, moveMin: 20, moveLabel: "🚕 望遠市場回弘大站（約 10 分 / ₩5,000–7,000，約 NT$110–155；步行約 25 分）", naverQuery: "경의선숲길 연남동" },
+          { id: "d3-3", title: "🚇 弘大站前往場館", desc: "・11:00 從旅館出發，步行到弘大入口站\n・11:15 搭 AREX 普通車往仁川機場方向\n・約 12:00 在「機場貨物站」下車，走 2 號出口\n・搭接駁車（約 20 分）或計程車前往場館\n・目標 12:45–13:00 抵達場館", stayMin: 120, moveMin: 30, moveLabel: "🚌 貨物站 → 場館（接駁車約 20 分 / 🚕 計程車約 ₩10,000–13,000，約 NT$220–285）", naverQuery: "공항화물청사역", extraLinks: [
+            { text: "AREX 時刻表", href: "https://www.arex.or.kr/", cls: "review" }
+          ]},
+          { id: "d3-4", title: "🎶 Sound Check（綵排）", desc: "・13:30 開始入場彩排", stayMin: 60, moveMin: 90, moveLabel: "⏳ 等候正式開演", naverQuery: "인스파이어 아레나" },
+          { id: "d3-5", title: "🎤 D&E 15th 演唱會 DAY 2", desc: "・16:00 – 19:00\n・散場：約 19:00 開始", stayMin: 180, moveMin: 60, moveLabel: "🚌 20:00 搭包車回弘大（約 20:55–21:15 抵達）", highlight: true, naverQuery: "인스파이어 아레나" },
+          { id: "d3-6", title: "🍲 弘大晚餐+宵夜（21:00 後）", desc: "・參考下方「1/10 弘大晚餐與宵夜候選表」與 4 號出口 Daiso", stayMin: 90, moveMin: 0, moveLabel: "", naverQuery: "다이소 홍대입구역점", anchorHref: "#hongdae-late-day3", anchorText: "🍲 晚餐宵夜表" }
+        ]
+      },
+      day4: {
+        startMin: 9 * 60 + 6,
+        items: [
+          { id: "d4-1", title: "① 東海的小學：連洞國小", desc: "・연동로17번길 9", stayMin: 30, moveMin: 12, moveLabel: "🚕 計程車到東海的老家（約 1.1km / ₩5,000，約 NT$110；步行約 16 分）", sticker: "s1", sIcon: "🐯", sLabel: "東海①", naverQuery: "목포연동초등학교" },
+          { id: "d4-2", title: "② 東海的老家", desc: "・영산로250번길 21", stayMin: 15, moveMin: 12, moveLabel: "🚕 計程車到東部市場（約 1.4km / ₩5,500，約 NT$120；步行約 20 分）", sticker: "s2", sIcon: "🍊", sLabel: "東海②", naverQuery: "목포 영산로250번길" },
+          { id: "d4-3", title: "③ 東部市場", desc: "・산정로 174", stayMin: 40, moveMin: 15, moveLabel: "🚕 計程車到老城區（約 2.1km / ₩7,000，約 NT$155；步行約 30 分）", sticker: "s3", sIcon: "🐟", sLabel: "東海③", naverQuery: "목포동부시장", extraLinks: [
+            { text: "東部市場 맛집", query: "목포동부시장 맛집", cls: "review" }
+          ]},
+          { id: "d4-4", title: "④ 老城區甜點", desc: "・儒達洞的浪漫／加比 1935／科隆邦麵包", stayMin: 60, moveMin: 8, moveLabel: "🚕 計程車到東海的中學（約 1.2km / ₩5,200，約 NT$115；步行約 17 分）", sticker: "s4", sIcon: "🍨", sLabel: "東海④", naverQuery: "코롬방제과 목포", extraLinks: [
+            { text: "科隆邦麵包", query: "코롬방제과 목포", cls: "naver" },
+            { text: "儒達洞的浪漫", query: "유달동의 낭만", cls: "naver" },
+            { text: "加比 1935", query: "가비 1935 목포", cls: "naver" }
+          ]},
+          { id: "d4-5", title: "⑤ 東海的中學：德仁中高等學校", desc: "・전남광주 목포시", stayMin: 30, moveMin: 7, moveLabel: "🚶 步行約 500m / 7 分到北港纜車站", sticker: "s5", sIcon: "💙", sLabel: "東海⑤", naverQuery: "전남광주 목포시" },
+          { id: "d4-6", title: "⑥ 木浦海上纜車", desc: "・北港站 해양대학로 240，061-244-2600\n・一般車廂往返 ₩24,000（約 NT$530），透明底 ₩29,000（約 NT$640）\n・往返約 40 分，高荷島站要下車一次", stayMin: 70, moveMin: 10, moveLabel: "🚕 計程車到海景餐廳大班洞201（約 1.5km / ₩6,000，約 NT$130；步行約 22 分）", sticker: "s7", sIcon: "🚡", sLabel: "纜車", naverQuery: "목포해상케이블카" },
+          { id: "d4-7", title: "⑦ 海景餐廳大班洞201", desc: "・해양대학로 59\n・16:30 前回木浦站搭 16:57 KTX", stayMin: 50, moveMin: 20, moveLabel: "🚕 回木浦站（約 4.5km / 車程約 15–20 分 / ₩8,000–10,000，約 NT$175–220）", sticker: "s6", sIcon: "🌊", sLabel: "東海⑥", naverQuery: "대반동201" }
+        ]
+      }
+    };
+
+    var state = {
+      rate: 22,
+      edits: {},
+      cutoutTiger: false,
+      hiddenPhotos: {},
+      ovOrder: ["flight", "weather", "hotel", "ktx-top"],
+      itineraries: JSON.parse(JSON.stringify(DEFAULT_ITINERARIES)),
+      checklist: [
+        "護照（效期建議半年以上）","線上 check-in 完成","演唱會紙本訂票頁面（印出來）","手燈及電池","行動電源（只能帶登機，不可託運）","韓國充電頭（兩孔圓頭，220V）","eSIM（出發前先安裝並測試）","靴子","舒適的鞋子"
+      ].map(function(t){ return { text: t, group: "orig", done: false }; }).concat([
+        "暖暖包（貼式 + 手握式）","發熱衣、發熱褲、毛帽、手套、圍巾","T-money 或交通卡、少量韓圜現金","國外可用的信用卡","演唱會電子票 / 證件截圖","護照影本、訂房確認信、機票截圖","NAVER Map、Papago、Kakao T","口罩、護唇膏、護手霜","折疊小袋（裝周邊）、薄款外套","確認入境規定：K-ETA / Q-CODE"
+      ].map(function(t){ return { text: t, group: "extra", done: false }; })).concat([
+        { text: "毛帽、耳罩、手套", group: "custom", done: false }
+      ]),
+      expenses: [
+        { id: 1, date: "2027-01-08", title: "N6002 夜間巴士（2人）", cat: "🚇 交通", krw: 34000, payer: "apple", split: "split" }
+      ]
+    };
+    try {
+      var saved = JSON.parse(localStorage.getItem(DATA_KEY) || "null");
+      if (saved) {
+        for (var k in saved) {
+          if (Object.prototype.hasOwnProperty.call(saved, k)) state[k] = saved[k];
+        }
+      }
+    } catch (e) {}
+
+    var undoStack = [];
+    function pushUndo() {
+      undoStack.push(JSON.stringify(state));
+      if (undoStack.length > 25) undoStack.shift();
+    }
+    document.getElementById("undoBtn").onclick = function() {
+      if (!undoStack.length) { showToast("沒有可復原的操作"); return; }
+      try {
+        state = JSON.parse(undoStack.pop());
+        persistState("↩️ 已復原上一步");
+        applyOverviewOrder();
+        ["day1","day2","day3","day4"].forEach(renderItinerary);
+        renderChecklist(); renderExpenses(); refreshAllImages();
+      } catch (e) {}
+    };
+
+    function persistState(msg) {
+      try { localStorage.setItem(DATA_KEY, JSON.stringify(state)); } catch (e) {}
+      if (msg) showToast(msg);
+    }
+    var toastTimer = null;
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg; el.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { el.style.display = "none"; }, 2000);
+    }
+    function copyText(txt, msg) {
+      var ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(msg || "已複製"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function getSavedImg(key) {
+      if (window._memImgs && window._memImgs[key]) return window._memImgs[key];
+      try {
+        return localStorage.getItem(IMG_KEY_PREFIX + key)
+          || localStorage.getItem("de15_img_v6_" + key)
+          || localStorage.getItem("de15_reset_img_" + key)
+          || localStorage.getItem("de15_img_" + key)
+          || null;
+      } catch (e) { return null; }
+    }
+    function getImgPos(key) {
+      try {
+        var p = JSON.parse(localStorage.getItem(POS_KEY_PREFIX + key) || localStorage.getItem("de15_imgpos_v6_" + key) || "null");
+        if (p) return { x: +p.x || 0, y: +p.y || 0, scale: +p.scale || 1 };
+      } catch (e) {}
+      return { x: 0, y: 0, scale: 1 };
+    }
+    function getTransformStyle(key) {
+      var p = getImgPos(key);
+      return "transform: translate(" + p.x + "px, " + p.y + "px) scale(" + p.scale + "); transform-origin: center center;";
+    }
+    function makePhotoCtrlHtml(key) {
+      return '<div class="photo-ctrl-bar" onclick="event.stopPropagation()">' +
+        '<button type="button" class="photo-ctrl-btn" onclick="openPhotoAdjust(\'' + key + '\')">🎯</button>' +
+        '<button type="button" class="photo-ctrl-btn" onclick="triggerImgUpload(\'' + key + '\')">🔄</button>' +
+        '<button type="button" class="photo-ctrl-btn" onclick="clearSavedImg(\'' + key + '\')">✕</button>' +
+      '</div>';
+    }
+    window.clearSavedImg = function(key) {
+      if (!document.body.classList.contains("edit-mode")) return;
+      if (window._memImgs) delete window._memImgs[key];
+      try {
+        localStorage.removeItem(IMG_KEY_PREFIX + key);
+        localStorage.removeItem(POS_KEY_PREFIX + key);
+        localStorage.removeItem("de15_img_v6_" + key);
+      } catch (e) {}
+      refreshAllImages();
+    };
+    window.hidePhotoSlot = function(itemId) {
+      pushUndo();
+      state.hiddenPhotos[itemId] = true;
+      persistState("已刪除照片框");
+      ["day1","day2","day3","day4"].forEach(renderItinerary);
+      refreshAllImages();
+    };
+    window.restorePhotos = function(dayKey) {
+      pushUndo();
+      var items = state.itineraries[dayKey].items;
+      for (var i = 0; i < items.length; i++) delete state.hiddenPhotos[items[i].id];
+      persistState("已恢復照片框");
+      renderItinerary(dayKey);
+      refreshAllImages();
+    };
+
+    var activeImgKey = null;
+    var singleImgInput = document.getElementById("singleImgUpload");
+    window.triggerImgUpload = function(key) {
+      if (!document.body.classList.contains("edit-mode")) return;
+      activeImgKey = key; singleImgInput.value = ""; singleImgInput.click();
+    };
+    singleImgInput.addEventListener("change", function(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file || !activeImgKey) return;
+      var targetKey = activeImgKey;
+      var reader = new FileReader();
+      reader.onload = function() {
+        var img = new Image();
+        img.onload = function() {
+          var maxDim = 640, w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            var r = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * r); h = Math.round(h * r);
+          }
+          var c = document.createElement("canvas"); c.width = w; c.height = h;
+          c.getContext("2d").drawImage(img, 0, 0, w, h);
+          var dataUrl = c.toDataURL("image/jpeg", 0.72);
+          window._memImgs[targetKey] = dataUrl;
+          try {
+            localStorage.setItem(IMG_KEY_PREFIX + targetKey, dataUrl);
+          } catch (err) {
+            showToast("⚠️ 儲存空間已滿，本次預覽有效");
+          }
+          persistState("✅ 照片已自動儲存");
+          refreshAllImages();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function refreshAllImages() {
+      var pBox = document.getElementById("posterBox");
+      var pImg = getSavedImg("poster");
+      if (pImg) {
+        pBox.classList.add("has-img");
+        pBox.innerHTML = '<img src="' + pImg + '" style="' + getTransformStyle("poster") + '" />' + makePhotoCtrlHtml("poster");
+      } else {
+        pBox.classList.remove("has-img");
+        pBox.innerHTML = '<div class="poster-placeholder">🖼️ 點擊放上<br /><strong>D&amp;E 15週年海報</strong></div><span class="poster-badge">更換海報</span>';
+      }
+
+      document.querySelectorAll("[data-mascot]").forEach(function(el) {
+        var t = el.dataset.mascot, src = getSavedImg(t);
+        var extraCls = (t === "tiger" && state.cutoutTiger) ? "cutout-img" : "";
+        el.innerHTML = src
+          ? '<img class="' + extraCls + '" src="' + src + '" style="' + getTransformStyle(t) + '" />' + makePhotoCtrlHtml(t)
+          : (t === "rabbit" ? DEFAULT_RABBIT_SVG : DEFAULT_TIGER_SVG);
+      });
+      document.querySelectorAll(".theme-photo-banner").forEach(function(el) {
+        var k = el.dataset.imgkey, src = getSavedImg(k) || DEFAULT_THEME_PHOTOS[k];
+        if (src) {
+          el.classList.add("has-photo");
+          el.innerHTML = '<img src="' + src + '" style="' + getTransformStyle(k) + '" />' + makePhotoCtrlHtml(k);
+        } else {
+          el.classList.remove("has-photo");
+          el.innerHTML = '<div class="tp-title">' + (el.dataset.label || "主題照") + '</div>';
+        }
+      });
+      document.querySelectorAll(".illust-slot[data-imgkey]").forEach(function(el) {
+        var k = el.dataset.imgkey, src = getSavedImg(k);
+        if (src) {
+          el.classList.add("has-photo");
+          el.innerHTML = '<img src="' + src + '" style="' + getTransformStyle(k) + '" />' + makePhotoCtrlHtml(k);
+        } else {
+          el.classList.remove("has-photo");
+          el.innerHTML = '<div class="il-cap">' + (el.dataset.label || "照片") + '</div>';
+        }
+      });
+      document.querySelectorAll(".baby-sticker").forEach(function(el) {
+        var k = el.dataset.imgkey, src = getSavedImg(k);
+        if (src) el.innerHTML = '<img src="' + src + '" style="' + getTransformStyle(k) + '" />' + makePhotoCtrlHtml(k);
+      });
+      document.querySelectorAll(".t-item-photo-slot").forEach(function(el) {
+        var k = el.dataset.imgkey, itemId = el.dataset.itemid, src = getSavedImg(k);
+        var delBtn = '<button type="button" class="del-slot-btn" onclick="event.stopPropagation();hidePhotoSlot(\'' + itemId + '\')">✕ 刪框</button>';
+        if (src) {
+          el.classList.add("has-photo");
+          el.innerHTML = '<img src="' + src + '" style="' + getTransformStyle(k) + '" />' + makePhotoCtrlHtml(k) + delBtn;
+        } else {
+          el.classList.remove("has-photo");
+          el.innerHTML = '<small>站點照片</small>' + delBtn;
+        }
+      });
+    }
+
+    document.getElementById("toggleCutoutBtn").onclick = function() {
+      pushUndo();
+      state.cutoutTiger = !state.cutoutTiger;
+      persistState(state.cutoutTiger ? "已開啟海虎娃去黑底模式" : "已關閉去黑底模式");
+      refreshAllImages();
+    };
+
+    /* 照片位置與縮放彈窗 */
+    var adjKey = null, adjPos = { x: 0, y: 0, scale: 1 }, adjDrag = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    var adjModal = document.getElementById("photoAdjustModal");
+    var cropStage = document.getElementById("cropStage");
+    var cropImg = document.getElementById("cropPreviewImg");
+    var zoomRange = document.getElementById("zoomRange");
+    function updCrop() {
+      cropImg.style.transform = "translate(calc(-50% + " + adjPos.x + "px), calc(-50% + " + adjPos.y + "px)) scale(" + adjPos.scale + ")";
+      zoomRange.value = adjPos.scale;
+      document.getElementById("zoomValText").textContent = adjPos.scale.toFixed(2) + "x";
+    }
+    window.openPhotoAdjust = function(key) {
+      if (!document.body.classList.contains("edit-mode")) return;
+      var src = getSavedImg(key) || DEFAULT_THEME_PHOTOS[key];
+      if (!src) return;
+      adjKey = key; adjPos = getImgPos(key); cropImg.src = src;
+      cropStage.className = "crop-stage" + (key.indexOf("s") === 0 ? " is-circle" : key.indexOf("theme_") === 0 ? " is-banner" : "");
+      updCrop(); adjModal.classList.add("open");
+    };
+    cropStage.addEventListener("pointerdown", function(e) { adjDrag = true; sx = e.clientX; sy = e.clientY; ox = adjPos.x; oy = adjPos.y; });
+    window.addEventListener("pointermove", function(e) { if (!adjDrag) return; adjPos.x = Math.round(ox + e.clientX - sx); adjPos.y = Math.round(oy + e.clientY - sy); updCrop(); });
+    window.addEventListener("pointerup", function() { adjDrag = false; });
+    zoomRange.addEventListener("input", function() { adjPos.scale = parseFloat(zoomRange.value) || 1; updCrop(); });
+    document.getElementById("zoomOutBtn").onclick = function() { adjPos.scale = Math.max(0.5, +(adjPos.scale - 0.1).toFixed(2)); updCrop(); };
+    document.getElementById("zoomInBtn").onclick = function() { adjPos.scale = Math.min(3, +(adjPos.scale + 0.1).toFixed(2)); updCrop(); };
+    document.getElementById("resetPosBtn").onclick = function() { adjPos = { x: 0, y: 0, scale: 1 }; updCrop(); };
+    document.getElementById("cancelAdjustBtn").onclick = function() { adjModal.classList.remove("open"); };
+    document.getElementById("saveAdjustBtn").onclick = function() {
+      if (adjKey) {
+        try { localStorage.setItem(POS_KEY_PREFIX + adjKey, JSON.stringify(adjPos)); } catch (e) {}
+        refreshAllImages();
+      }
+      adjModal.classList.remove("open");
+    };
+
+    /* 動態填入 NAVER 連結 */
+    function initNaverTables() {
+      document.getElementById("hotelNaverLink").href = naverUrl("서울특별시 마포구 양화로 175");
+      document.getElementById("yeonnamNaverAll").href = naverUrl("홍대 연남동 브런치");
+      document.getElementById("mokpoCrabLink").href = naverUrl("장터 하당점");
+      document.getElementById("returnAirportLink").href = naverUrl("인천공항1터미널");
+      document.getElementById("mokpoB1Link").href = naverUrl("연희네슈퍼");
+      document.getElementById("mokpoB2Link").href = naverUrl("가비 1935 목포");
+
+      var seongsuData = [
+        { name: "능동미나리 성수점", label: "能洞水芹菜", hours: "09:30–00:00", res: "可預約", dish: "水芹菜牛骨湯 ₩15,000、生牛肉拌飯 ₩15,000", rev: "능동미나리 성수 후기" },
+        { name: "소문난성수감자탕", label: "聖水名店馬鈴薯排骨湯", hours: "24 小時營業", res: "現場排隊", dish: "排骨湯 小 ₩32,000、馬鈴薯湯飯 ₩12,000", rev: "소문난성수감자탕 후기" },
+        { name: "비사벌 전주콩나물국밥", label: "比斯伐全州豆芽湯飯", hours: "24 小時營業", res: "可預約", dish: "豆芽湯飯 ₩10,000、黃太魚豆芽湯飯 ₩12,000", rev: "" },
+        { name: "틈새라면 성수동1가 656-96", label: "縫隙拉麵", hours: "11:00–21:00（依分店）", res: "現場候位", dish: "看 NAVER 菜單", rev: "" }
+      ];
+      document.getElementById("seongsuLunchTbody").innerHTML = seongsuData.map(function(it) {
+        var rBtn = it.rev ? '<a class="btn-link review" target="_blank" rel="noopener" href="' + naverReviewUrl(it.rev) + '">食記</a>' : "";
+        return '<tr><td><strong>' + it.label + '</strong><br /><small>' + it.name + '</small></td><td>' + it.hours + '</td><td>' + it.res + '</td><td>' + it.dish + '</td><td>' + rBtn + '<a class="btn-link naver" target="_blank" rel="noopener" href="' + naverUrl(it.name) + '">NAVER</a></td></tr>';
+      }).join("");
+
+      var day2Late = [
+        { label: "Kokoro 居酒屋", sub: "코코로 이자카야 홍대", hours: "至凌晨 02:00", dish: "串燒拼盤、烏龍麵、生啤" },
+        { label: "Monster Pizza", sub: "몬스터피자 홍대", hours: "至凌晨 02:00", dish: "美式大片披薩（臘腸／起司）" },
+        { label: "BBQ 炸雞 弘大店", sub: "BBQ치킨 홍대", hours: "至凌晨 01:00", dish: "黃金橄欖炸雞、起司球" },
+        { label: "神仙雪濃湯／24小時醒酒湯", sub: "신선설농탕 홍대", hours: "24 小時營業", dish: "熱騰騰牛肉雪濃湯、泡菜、醒酒湯" },
+        { label: "百年土種參雞湯／布帳馬車", sub: "백년토종삼계탕 홍대", hours: "至深夜（視攤位）", dish: "暖胃人參雞湯、魚板湯、辣炒年糕" }
+      ];
+      document.getElementById("day2LateTbody").innerHTML = day2Late.map(function(it) {
+        return '<tr><td><strong>' + it.label + '</strong><br /><small>' + it.sub + '</small></td><td>' + it.hours + '</td><td>' + it.dish + '</td><td><a class="btn-link naver" target="_blank" rel="noopener" href="' + naverUrl(it.sub) + '">NAVER</a></td></tr>';
+      }).join("");
+
+      var yeonnamData = [
+        { label: "Cafe Layered 연남", q: "레이어드 연남", hours: "10:00–22:00", dish: "司康、早午餐拼盤", rev: "연남 레이어드 후기" },
+        { label: "브런치가 Brunchga", q: "브런치가 연남", hours: "09:30–18:00", dish: "歐姆蛋、法式吐司", rev: "" },
+        { label: "오파토 Opatto", q: "오파토 연남", hours: "09:00–21:00", dish: "鹽麵包早午餐盤", rev: "" },
+        { label: "테일러커피 연남 Tailor Coffee", q: "테일러커피 연남", hours: "11:00–22:00", dish: "維也納咖啡、輕食", rev: "" }
+      ];
+      document.getElementById("yeonnamBrunchTbody").innerHTML = yeonnamData.map(function(it) {
+        var rBtn = it.rev ? '<a class="btn-link review" target="_blank" rel="noopener" href="' + naverReviewUrl(it.rev) + '">食記</a>' : "";
+        return '<tr><td><strong>' + it.label + '</strong></td><td>' + it.hours + '</td><td>' + it.dish + '</td><td>' + rBtn + '<a class="btn-link naver" target="_blank" rel="noopener" href="' + naverUrl(it.q) + '">NAVER</a></td></tr>';
+      }).join("");
+
+      var wantEat = [
+        { label: "草莓大福（1F dessert）", q: "홍대 딸기모찌" },
+        { label: "起司年糕", q: "홍대 치즈떡볶이" },
+        { label: "鯛魚燒", q: "홍대 붕어빵" },
+        { label: "鰤魚生魚片（推薦：연남물고기 / 바다회사랑 弘大）", q: "바다회사랑 홍대" }
+      ];
+      document.getElementById("wantEatList").innerHTML = wantEat.map(function(it) {
+        return '<li><strong>' + it.label + '</strong> <a class="btn-link naver" target="_blank" rel="noopener" href="' + naverUrl(it.q) + '">NAVER</a></li>';
+      }).join("");
+
+      var day3Late = [
+        { label: "Pho Mon's 越式河粉", sub: "포몬스 홍대", hours: "至 22:30", dish: "牛肉河粉、炸春捲、清爽暖胃" },
+        { label: "小豬存錢筒 石頭烤肉", sub: "돼지저금통 홍대", hours: "至深夜 01:00", dish: "招牌石頭烤五花肉、蒸蛋、大醬湯" },
+        { label: "Myth 豬腳", sub: "미쓰족발 홍대", hours: "至深夜 01:00", dish: "蒜味豬腳、原味豬腳拼盤" },
+        { label: "홍대조폭떡볶이 辣炒年糕", sub: "홍대조폭떡볶이", hours: "至凌晨 03:00", dish: "經典辣炒年糕、血腸、魚板湯" },
+        { label: "橋村炸雞 弘大店", sub: "교촌치킨 홍대점", hours: "至凌晨 01:00", dish: "蜂蜜炸雞、醬油蒜味炸雞" }
+      ];
+      document.getElementById("day3LateTbody").innerHTML = day3Late.map(function(it) {
+        return '<tr><td><strong>' + it.label + '</strong><br /><small>' + it.sub + '</small></td><td>' + it.hours + '</td><td>' + it.dish + '</td><td><a class="btn-link naver" target="_blank" rel="noopener" href="' + naverUrl(it.sub) + '">NAVER</a></td></tr>';
+      }).join("");
+    }
+
+    /* 行程拖曳與自動重算 */
+    function fmtMin(m) {
+      var h = Math.floor(m / 60) % 24;
+      var mm = m % 60;
+      return String(h).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
+    }
+    var dragDay = null, dragIdx = null;
+    function renderItinerary(dayKey) {
+      var wrap = document.getElementById("timeline-" + dayKey);
+      if (!wrap) return;
+      var day = state.itineraries[dayKey];
+      wrap.innerHTML = "";
+      var cur = day.startMin;
+      day.items.forEach(function(item, idx) {
+        var stay = item.stayMin || 30;
+        var endMin = cur + stay;
+        var card = document.createElement("div");
+        card.className = "t-item" + (item.highlight ? " t-highlight" : "");
+        card.draggable = true;
+        var nUrl = naverUrl(item.naverQuery || item.title);
+        var anchorHtml = item.anchorHref ? '<a class="btn-link review" href="' + item.anchorHref + '">' + (item.anchorText || "查看名單") + '</a>' : "";
+        var extraHtml = "";
+        if (item.extraLinks && item.extraLinks.length) {
+          item.extraLinks.forEach(function(lk) {
+            var targetHref = lk.query ? naverUrl(lk.query) : lk.href;
+            extraHtml += '<a class="btn-link ' + (lk.cls || "naver") + '" target="_blank" rel="noopener" href="' + targetHref + '">' + lk.text + '</a>';
+          });
+        }
+        var photoHtml = state.hiddenPhotos[item.id] ? "" :
+          '<div class="t-item-photo-slot" data-imgkey="mphoto_' + item.id + '" data-itemid="' + item.id + '" onclick="event.stopPropagation();triggerImgUpload(\'mphoto_' + item.id + '\')"><small>站點照片</small></div>';
+        var stickerHtml = item.sticker
+          ? '<div class="baby-sticker" data-imgkey="' + item.sticker + '" onclick="event.stopPropagation();triggerImgUpload(\'' + item.sticker + '\')"><span>' + item.sIcon + '</span><small>' + item.sLabel + '</small></div>'
+          : "";
+
+        card.innerHTML =
+          '<span class="drag-handle">⋮⋮</span>' +
+          photoHtml +
+          '<div class="t-item-body">' +
+            '<div class="t-header">' +
+              '<div><span class="t-time">' + fmtMin(cur) + ' – ' + fmtMin(endMin) + '</span> <span class="t-dur">停留 ' + stay + ' 分</span></div>' +
+              '<div class="move-btns"><button class="mv-btn" onclick="moveItem(\'' + dayKey + '\',' + idx + ',-1)">↑</button><button class="mv-btn" onclick="moveItem(\'' + dayKey + '\',' + idx + ',1)">↓</button></div>' +
+            '</div>' +
+            '<div class="time-edit-row">' +
+              '<label>停留(分): <input type="number" value="' + stay + '" onchange="updateItemTime(\'' + dayKey + '\',' + idx + ',\'stayMin\',this.value)" /></label>' +
+              '<label>移動(分): <input type="number" value="' + (item.moveMin || 0) + '" onchange="updateItemTime(\'' + dayKey + '\',' + idx + ',\'moveMin\',this.value)" /></label>' +
+            '</div>' +
+            '<div class="t-title">' + item.title + '</div>' +
+            '<p class="t-desc">' + item.desc + '</p>' +
+            '<div class="t-actions"><a class="btn-link naver" target="_blank" rel="noopener" href="' + nUrl + '">📍 NAVER 搜尋</a>' + anchorHtml + extraHtml + '</div>' +
+          '</div>' +
+          stickerHtml;
+
+        card.addEventListener("dragstart", function() { dragDay = dayKey; dragIdx = idx; });
+        card.addEventListener("dragover", function(e) { e.preventDefault(); });
+        card.addEventListener("drop", function() {
+          if (dragDay !== dayKey || dragIdx === idx) return;
+          pushUndo();
+          var moved = day.items.splice(dragIdx, 1)[0];
+          day.items.splice(idx, 0, moved);
+          persistState("🔄 已重算時間");
+          renderItinerary(dayKey);
+          refreshAllImages();
+        });
+        wrap.appendChild(card);
+
+        if (idx < day.items.length - 1 && item.moveMin > 0) {
+          var mv = document.createElement("div");
+          mv.className = "t-move";
+          if (item.isHannamExit) {
+            var t0 = fmtMin(endMin);
+            var t1 = fmtMin(endMin + 20);
+            var t2 = fmtMin(endMin + 30);
+            var t3 = fmtMin(endMin + 80);
+            var t4 = fmtMin(endMin + 115);
+            var t5 = fmtMin(endMin + item.moveMin);
+            mv.innerHTML = '<span><strong>離開漢南洞：' + t0 + ' 出發</strong>\n' +
+              t0 + '　漢江鎮站搭 6 號線往孔德（約 12–15 分）\n' +
+              t1 + '　孔德站轉乘 AREX 普通車往仁川機場方向\n' +
+              '約 ' + t2 + '　搭上車，在「공항화물청사」下車（約 50 分）\n' +
+              '約 ' + t3 + '　抵達貨物站，走 2 號出口排接駁車（每 20 分一班，約 20 分）\n' +
+              '約 ' + t4 + '–' + t5 + '　抵達 Inspire Arena</span>' +
+              '<div><a class="btn-link naver" target="_blank" rel="noopener" href="' + naverUrl("한강진역 공덕역") + '">📍 漢江鎮 → 孔德</a>' +
+              '<a class="btn-link review" target="_blank" rel="noopener" href="https://www.arex.or.kr/">🚄 AREX 時刻表</a></div>';
+          } else {
+            mv.innerHTML = '<span>' + item.moveLabel + '｜預估 <strong>' + item.moveMin + ' 分</strong>（<strong>' + fmtMin(endMin + item.moveMin) + '</strong> 抵達）</span>' +
+              '<a class="btn-link naver" target="_blank" rel="noopener" href="' + nUrl + '">📍 NAVER</a>';
+          }
+          wrap.appendChild(mv);
+          cur = endMin + item.moveMin;
+        } else {
+          cur = endMin;
+        }
+      });
+    }
+    window.updateItemTime = function(d, i, field, val) {
+      pushUndo();
+      state.itineraries[d].items[i][field] = Math.max(0, parseInt(val, 10) || 0);
+      persistState("已更新時間");
+      renderItinerary(d);
+      refreshAllImages();
+    };
+    window.moveItem = function(d, i, delta) {
+      var a = state.itineraries[d].items, t = i + delta;
+      if (t < 0 || t >= a.length) return;
+      pushUndo();
+      var tmp = a[i]; a[i] = a[t]; a[t] = tmp;
+      persistState(); renderItinerary(d); refreshAllImages();
+    };
+    window.resetItinerary = function(d) {
+      pushUndo();
+      state.itineraries[d] = JSON.parse(JSON.stringify(DEFAULT_ITINERARIES[d]));
+      persistState("↺ 已還原"); renderItinerary(d); refreshAllImages();
+    };
+
+    /* 總覽區塊拖曳 */
+    var ovContainer = document.getElementById("overviewSortable");
+    function applyOverviewOrder() {
+      (state.ovOrder || []).forEach(function(id) {
+        var el = ovContainer.querySelector('[data-ov-id="' + id + '"]');
+        if (el) ovContainer.appendChild(el);
+      });
+      ovContainer.querySelectorAll(".card").forEach(function(card) {
+        card.draggable = document.body.classList.contains("edit-mode");
+        card.ondragstart = function() { ovContainer._drag = card; };
+        card.ondragover = function(e) { if (document.body.classList.contains("edit-mode")) e.preventDefault(); };
+        card.ondrop = function() {
+          if (!ovContainer._drag || ovContainer._drag === card) return;
+          pushUndo();
+          ovContainer.insertBefore(ovContainer._drag, card);
+          state.ovOrder = Array.prototype.map.call(ovContainer.querySelectorAll(".card"), function(c) { return c.dataset.ovId; });
+          persistState("已儲存總覽順序");
+        };
+      });
+    }
+
+    /* 分頁與編輯 */
+    document.querySelectorAll(".tab-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+        document.querySelectorAll(".page-panel").forEach(function(p) { p.classList.remove("active"); });
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+    var isEdit = false;
+    document.getElementById("toggleEditBtn").addEventListener("click", function(e) {
+      isEdit = !isEdit;
+      document.body.classList.toggle("edit-mode", isEdit);
+      e.target.classList.toggle("active-edit", isEdit);
+      e.target.textContent = isEdit ? "✅ 完成編輯" : "✏️ 編輯模式";
+      document.querySelectorAll("[data-editable]").forEach(function(el) { el.contentEditable = isEdit; });
+      if (!isEdit) {
+        document.querySelectorAll("[data-editable]").forEach(function(el) { state.edits[el.dataset.editable] = el.innerHTML; });
+        persistState("已儲存");
+      }
+      applyOverviewOrder();
+    });
+
+    /* 清單（含刪除功能）與記帳 */
+    function renderChecklist() {
+      var o = document.getElementById("checklistOriginal");
+      var x = document.getElementById("checklistExtra");
+      var c = document.getElementById("checklistCustom");
+      o.innerHTML = x.innerHTML = c.innerHTML = "";
+      var done = 0;
+      state.checklist.forEach(function(it, i) {
+        if (it.done) done++;
+        var row = document.createElement("div");
+        row.className = "check-item" + (it.done ? " done" : "");
+        row.innerHTML = '<label class="check-item-left"><input type="checkbox" ' + (it.done ? "checked" : "") + '/> <span>' + it.text + '</span></label>' +
+          '<button type="button" class="del-btn" onclick="delCheck(' + i + ')">刪除</button>';
+        row.querySelector("input").onchange = function(e) {
+          pushUndo();
+          state.checklist[i].done = e.target.checked;
+          persistState(); renderChecklist();
+        };
+        (it.group === "orig" ? o : it.group === "extra" ? x : c).appendChild(row);
+      });
+      var pct = state.checklist.length ? Math.round(done / state.checklist.length * 100) : 0;
+      document.getElementById("checkProgressText").textContent = done + " / " + state.checklist.length + " (" + pct + "%)";
+      document.getElementById("checkProgressBar").style.width = pct + "%";
+    }
+    window.delCheck = function(i) {
+      pushUndo();
+      state.checklist.splice(i, 1);
+      persistState("已刪除清單項目");
+      renderChecklist();
+    };
+    document.getElementById("addCheckBtn").onclick = function() {
+      var inp = document.getElementById("newCheckInput");
+      if (!inp.value.trim()) return;
+      pushUndo();
+      state.checklist.push({ text: inp.value.trim(), group: "custom", done: false });
+      inp.value = ""; persistState(); renderChecklist();
+    };
+    document.getElementById("resetCheckBtn").onclick = function() {
+      pushUndo();
+      state.checklist.forEach(function(i) { i.done = false; });
+      persistState(); renderChecklist();
+    };
+
+    function renderExpenses() {
+      var tb = document.getElementById("expenseTbody");
+      tb.innerHTML = "";
+      var tot = 0, aP = 0, bP = 0, aS = 0, bS = 0;
+      state.expenses.forEach(function(e) {
+        tot += e.krw;
+        if (e.payer === "apple") aP += e.krw; else bP += e.krw;
+        if (e.split === "split") { aS += e.krw / 2; bS += e.krw / 2; }
+        else if (e.split === "appleOnly") aS += e.krw;
+        else bS += e.krw;
+        tb.innerHTML += '<tr><td>' + e.date + '</td><td>' + e.title + '</td><td>' + e.cat + '</td><td>₩' + e.krw.toLocaleString() + '</td><td>NT$' + Math.round(e.krw / 1000 * state.rate).toLocaleString() + '</td><td>' + (e.payer === "apple" ? "🍎 蘋果" : "包子") + '</td><td>' + (e.split === "split" ? "兩人均分" : e.split === "appleOnly" ? "蘋果個人" : "包子個人") + '</td><td><button class="del-btn" onclick="delExp(' + e.id + ')">刪除</button></td></tr>';
+      });
+      document.getElementById("sumTotalTwd").textContent = "NT$ " + Math.round(tot / 1000 * state.rate).toLocaleString();
+      document.getElementById("sumTotalKrw").textContent = "₩ " + tot.toLocaleString();
+      document.getElementById("sumAppleTwd").textContent = "NT$ " + Math.round(aP / 1000 * state.rate).toLocaleString();
+      document.getElementById("sumAppleKrw").textContent = "₩ " + aP.toLocaleString();
+      document.getElementById("sumBaoTwd").textContent = "NT$ " + Math.round(bP / 1000 * state.rate).toLocaleString();
+      document.getElementById("sumBaoKrw").textContent = "₩ " + bP.toLocaleString();
+      var diff = aP - aS;
+      document.getElementById("settleText").textContent = Math.abs(diff) < 10 ? "目前扯平 ✨" : diff > 0 ? "包子 → 蘋果 NT$" + Math.round(diff / 1000 * state.rate) : "蘋果 → 包子 NT$" + Math.round(-diff / 1000 * state.rate);
+      document.getElementById("perPersonText").textContent = "蘋果應付 NT$" + Math.round(aS / 1000 * state.rate) + " / 包子應付 NT$" + Math.round(bS / 1000 * state.rate);
+    }
+    window.delExp = function(id) {
+      pushUndo();
+      state.expenses = state.expenses.filter(function(e) { return e.id !== id; });
+      persistState(); renderExpenses();
+    };
+    document.getElementById("expenseForm").onsubmit = function(e) {
+      e.preventDefault();
+      pushUndo();
+      state.expenses.unshift({
+        id: Date.now(),
+        date: document.getElementById("expDate").value,
+        title: document.getElementById("expTitle").value.trim(),
+        cat: document.getElementById("expCat").value,
+        krw: +document.getElementById("expKrw").value || 0,
+        payer: document.getElementById("expPayer").value,
+        split: document.getElementById("expSplit").value
+      });
+      document.getElementById("expTitle").value = "";
+      document.getElementById("expKrw").value = "";
+      persistState("💰 已新增"); renderExpenses();
+    };
+
+    function getOutfitAdvice(minAppTemp, maxSnow) {
+      var base = "";
+      if (minAppTemp <= -8) base = "厚羽絨外套＋發熱衣褲＋刷毛內搭＋毛帽/圍巾/手套＋暖暖包";
+      else if (minAppTemp <= -2) base = "防風羽絨或大衣＋發熱衣＋針織毛衣＋圍巾/手套";
+      else if (minAppTemp <= 5) base = "保暖外套或大衣＋薄毛衣/發熱衣＋長褲";
+      else base = "薄外套或針織衫＋長褲，洋蔥式穿搭方便進出室內";
+      if (maxSnow > 0) base += "；有降雪風險，建議防滑鞋/靴子與防水外層";
+      return base;
+    }
+
+    function build2HourTimeline(hourly, targetDatePrefix) {
+      var times = (hourly && hourly.time) ? hourly.time : [];
+      var slots = [];
+      for (var i = 0; i < times.length; i++) {
+        if (times[i].indexOf(targetDatePrefix) !== 0) continue;
+        var hour = parseInt(times[i].slice(11, 13), 10);
+        if (hour % 2 !== 0) continue;
+        var hh = times[i].slice(11, 16);
+        var temp = Math.round(hourly.temperature_2m[i]);
+        var app = Math.round(hourly.apparent_temperature[i]);
+        var rainProb = hourly.precipitation_probability ? (hourly.precipitation_probability[i] || 0) : 0;
+        var snow = hourly.snowfall ? (hourly.snowfall[i] || 0) : 0;
+        var icon = snow > 0 ? "❄️" : (rainProb >= 40 ? "🌧️" : (hour >= 6 && hour < 18 ? "🌤️" : "🌙"));
+        slots.push('<div class="w-slot"><div class="w-time">' + hh + '</div><div class="w-icon">' + icon + '</div><div class="w-temp">' + temp + '°C</div><div class="w-app">體感 ' + app + '°C</div><div class="w-rain">💧 ' + rainProb + '%</div></div>');
+      }
+      if (!slots.length) {
+        for (var h = 0; h < 24; h += 2) {
+          var hh2 = String(h).padStart(2, "0") + ":00";
+          var ic = (h >= 6 && h < 18) ? "🌤️" : "🌙";
+          slots.push('<div class="w-slot"><div class="w-time">' + hh2 + '</div><div class="w-icon">' + ic + '</div><div class="w-temp">-5°C</div><div class="w-app">體感 -9°C</div><div class="w-rain">💧 20%</div></div>');
+        }
+      }
+      return '<div class="weather-timeline">' + slots.join("") + '</div>';
+    }
+
+    function fetchWeather() {
+      var g = document.getElementById("weatherGrid"), m = document.getElementById("weatherMeta");
+      var params = "current=temperature_2m,apparent_temperature&hourly=temperature_2m,apparent_temperature,precipitation_probability,snowfall&timezone=Asia%2FSeoul&forecast_days=2";
+      Promise.all([
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&" + params).then(function(r){ return r.json(); }),
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=34.8118&longitude=126.3922&" + params).then(function(r){ return r.json(); })
+      ]).then(function(res) {
+        var s = res[0], mk = res[1];
+        var todayPrefix = (s.current && s.current.time ? s.current.time : new Date().toISOString()).slice(0, 10);
+        function makeCityCard(name, data) {
+          var h = data.hourly || {};
+          var appVals = [], snowVals = [];
+          (h.time || []).forEach(function(t, i) {
+            if (t.indexOf(todayPrefix) === 0) {
+              if (typeof h.apparent_temperature[i] === "number") appVals.push(h.apparent_temperature[i]);
+              if (h.snowfall) snowVals.push(h.snowfall[i] || 0);
+            }
+          });
+          var minApp = appVals.length ? Math.min.apply(null, appVals) : Math.round(data.current.apparent_temperature);
+          var maxSnow = snowVals.length ? Math.max.apply(null, snowVals) : 0;
+          var advice = getOutfitAdvice(minApp, maxSnow);
+          return '<div class="weather-box">' +
+            '<div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>' + name + '（每 2 小時）</strong><span class="weather-temp">' + Math.round(data.current.temperature_2m) + '°C</span></div>' +
+            '<div>目前體感 ' + Math.round(data.current.apparent_temperature) + '°C</div>' +
+            '<div class="weather-outfit">🧥 建議穿著：' + advice + '</div>' +
+            build2HourTimeline(h, todayPrefix) +
+          '</div>';
+        }
+        g.innerHTML = makeCityCard("首爾", s) + makeCityCard("木浦", mk);
+        m.textContent = "已更新（" + todayPrefix + " 每 2 小時）：" + new Date().toLocaleTimeString("zh-TW");
+      }).catch(function() {
+        g.innerHTML =
+          '<div class="weather-box"><div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>首爾（每 2 小時參考）</strong><span class="weather-temp">-8°C ~ 1°C</span></div><div>體感參考 -13°C ~ -3°C</div><div class="weather-outfit">🧥 建議穿著：' + getOutfitAdvice(-9, 1) + '</div>' + build2HourTimeline({}, "") + '</div>' +
+          '<div class="weather-box"><div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>木浦（每 2 小時參考）</strong><span class="weather-temp">-2°C ~ 5°C</span></div><div>體感參考 -6°C ~ 3°C</div><div class="weather-outfit">🧥 建議穿著：' + getOutfitAdvice(-6, 0) + '</div>' + build2HourTimeline({}, "") + '</div>';
+        m.textContent = "離線顯示每 2 小時參考值";
+      });
+    }
+
+    document.getElementById("openMascotBtn").onclick = function() { document.getElementById("mascotModal").classList.add("open"); };
+    document.getElementById("closeMascotBtn").onclick = function() { document.getElementById("mascotModal").classList.remove("open"); };
+    document.getElementById("openSyncBtn").onclick = function() { document.getElementById("syncModal").classList.add("open"); };
+    document.getElementById("closeSyncBtn").onclick = function() { document.getElementById("syncModal").classList.remove("open"); };
+    document.getElementById("exportCodeBtn").onclick = function() {
+      var c = JSON.stringify(state);
+      document.getElementById("syncTextarea").value = c;
+      copyText(c, "已複製同步碼");
+    };
+    document.getElementById("importCodeBtn").onclick = function() {
+      try {
+        var parsed = JSON.parse(document.getElementById("syncTextarea").value);
+        for (var k in parsed) {
+          if (Object.prototype.hasOwnProperty.call(parsed, k)) state[k] = parsed[k];
+        }
+        persistState("已匯入"); location.reload();
+      } catch (e) { showToast("格式錯誤"); }
+    };
+    document.getElementById("refreshWeatherBtn").onclick = fetchWeather;
+
+    document.querySelectorAll(".bao-slot").forEach(function(el) { el.innerHTML = getBaoSvg(el.dataset.size === "lg" ? "bao-icon-lg" : ""); });
+    Object.keys(state.edits || {}).forEach(function(k) {
+      var el = document.querySelector('[data-editable="' + k + '"]');
+      if (el) el.innerHTML = state.edits[k];
+    });
+    initNaverTables();
+    applyOverviewOrder();
+    ["day1","day2","day3","day4"].forEach(renderItinerary);
+    renderChecklist(); renderExpenses(); refreshAllImages(); fetchWeather();
+  </script>
+</body>
+</html>
