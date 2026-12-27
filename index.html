@@ -187,12 +187,15 @@
 
     /* 天氣：2 小時橫向捲軸時間軸 */
     .weather-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 12px; }
-    .weather-box { background: linear-gradient(135deg, #F0F7FF 0%, #FFFFFF 100%); border: 1.5px solid var(--sj-sky); border-radius: 18px; padding: 16px; }
+    .weather-box { background: linear-gradient(135deg, #F0F7FF 0%, #FFFFFF 100%); border: 1.5px solid var(--sj-sky); border-radius: 18px; padding: 16px; min-width: 0; overflow: hidden; }
     .weather-temp { font-size: 32px; font-weight: 900; color: var(--sj-blue); line-height: 1.1; }
     .weather-outfit { margin: 10px 0 12px; padding: 10px 12px; border-radius: 12px; background: #FFF8DB; border: 1px solid #FFD233; color: #5C4200; font-size: 14.5px; font-weight: 700; }
     .weather-timeline {
       display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 10px;
       scrollbar-width: thin; scrollbar-color: var(--sj-sky) transparent;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      max-width: 100%;
     }
     .w-slot {
       min-width: 82px; flex-shrink: 0; background: #fff; border: 1.5px solid #D6E6FF; border-radius: 14px;
@@ -635,9 +638,6 @@
 
     <!-- 1/8 -->
     <section class="page-panel" id="panel-day1">
-      <div class="theme-photo-wrap">
-        <div class="theme-photo-banner" data-imgkey="theme_day1" onclick="triggerImgUpload('theme_day1')" data-label="第一天主題照"></div>
-      </div>
       <div class="card card-blue">
         <div class="corner-mascot" data-mascot="tiger" onclick="triggerImgUpload('tiger')"></div>
         <h2 class="card-title">🌙 1/8 抵達夜 → 1/9 凌晨</h2>
@@ -836,20 +836,6 @@
 交通：從老城區搭計程車約 ₩9,000–12,000（約 NT$200–265），車程約 20 分。</p>
         <div style="margin-top:8px;">
           <a class="btn-link naver" id="mokpoCrabLink" target="_blank" rel="noopener" href="#">📍 NAVER 路線：老城區 → 下堂店</a>
-        </div>
-      </div>
-      <div class="card card-blue">
-        <h2 class="card-title">✈️ 回程到機場（龍山 → 仁川 T1）</h2>
-        <ol class="step-list">
-          <li>16:30 前回到木浦站</li>
-          <li>搭 16:57 KTX 往龍山（19:36 到）</li>
-          <li>龍山轉 1 號線到首爾站，再搭 AREX 直達車到「인천공항1터미널」</li>
-          <li>約 21:15–21:30 到 T1，找 IT603 櫃檯（00:30 起飛）</li>
-          <li>注意：行李早上放龍山站置物櫃，晚上取回。</li>
-        </ol>
-        <div style="margin-top:8px;">
-          <a class="btn-link naver" id="returnAirportLink" target="_blank" rel="noopener" href="#">📍 NAVER 路線：龍山 → 仁川 T1</a>
-          <a class="btn-link review" target="_blank" rel="noopener" href="https://www.arex.or.kr/">🚄 AREX 官網時刻表</a>
         </div>
       </div>
       <div class="grid-2">
@@ -1093,7 +1079,10 @@
           ]},
           { id: "d4-5", title: "⑤ 東海的中學：德仁中高等學校", desc: "・전남광주 목포시", stayMin: 30, moveMin: 7, moveLabel: "🚶 步行約 500m / 7 分到北港纜車站", sticker: "s5", sIcon: "💙", sLabel: "東海⑤", naverQuery: "전남광주 목포시" },
           { id: "d4-6", title: "⑥ 木浦海上纜車", desc: "・北港站 해양대학로 240，061-244-2600\n・一般車廂往返 ₩24,000（約 NT$530），透明底 ₩29,000（約 NT$640）\n・往返約 40 分，高荷島站要下車一次", stayMin: 70, moveMin: 10, moveLabel: "🚕 計程車到海景餐廳大班洞201（約 1.5km / ₩6,000，約 NT$130；步行約 22 分）", sticker: "s7", sIcon: "🚡", sLabel: "纜車", naverQuery: "목포해상케이블카" },
-          { id: "d4-7", title: "⑦ 海景餐廳大班洞201", desc: "・해양대학로 59\n・16:30 前回木浦站搭 16:57 KTX", stayMin: 50, moveMin: 20, moveLabel: "🚕 回木浦站（約 4.5km / 車程約 15–20 分 / ₩8,000–10,000，約 NT$175–220）", sticker: "s6", sIcon: "🌊", sLabel: "東海⑥", naverQuery: "대반동201" }
+          { id: "d4-7", title: "⑦ 海景餐廳大班洞201", desc: "・해양대학로 59\n・16:30 前回木浦站搭 16:57 KTX", stayMin: 50, moveMin: 20, moveLabel: "🚕 回木浦站（約 4.5km / 車程約 15–20 分 / ₩8,000–10,000，約 NT$175–220）", sticker: "s6", sIcon: "🌊", sLabel: "東海⑥", naverQuery: "대반동201" },
+          { id: "d4-8", title: "⑧ ✈️ 回程到機場（龍山 → 仁川 T1）", desc: "1. 16:30 前回到木浦站\n2. 搭 16:57 KTX 往龍山（19:36 到）\n3. 龍山轉 1 號線到首爾站，再搭 AREX 直達車到「인천공항1터미널」\n4. 約 21:15–21:30 到 T1，找 IT603 櫃檯（00:30 起飛）\n5. 注意：行李早上放龍山站置物櫃，晚上取回。", stayMin: 0, moveMin: 0, moveLabel: "", naverQuery: "인천공항1터미널", extraLinks: [
+            { text: "AREX 官網時刻表", href: "https://www.arex.or.kr/", cls: "review" }
+          ]}
         ]
       }
     };
@@ -1352,7 +1341,6 @@
       document.getElementById("hotelNaverLink").href = naverUrl("서울특별시 마포구 양화로 175");
       document.getElementById("yeonnamNaverAll").href = naverUrl("홍대 연남동 브런치");
       document.getElementById("mokpoCrabLink").href = naverUrl("장터 하당점");
-      document.getElementById("returnAirportLink").href = naverUrl("인천공항1터미널");
       document.getElementById("mokpoB1Link").href = naverUrl("연희네슈퍼");
       document.getElementById("mokpoB2Link").href = naverUrl("가비 1935 목포");
 
@@ -1439,7 +1427,7 @@
             extraHtml += '<a class="btn-link ' + (lk.cls || "naver") + '" target="_blank" rel="noopener" href="' + targetHref + '">' + lk.text + '</a>';
           });
         }
-        var photoHtml = state.hiddenPhotos[item.id] ? "" :
+        var photoHtml = (dayKey === "day1" || state.hiddenPhotos[item.id]) ? "" :
           '<div class="t-item-photo-slot" data-imgkey="mphoto_' + item.id + '" data-itemid="' + item.id + '" onclick="event.stopPropagation();triggerImgUpload(\'mphoto_' + item.id + '\')"><small>站點照片</small></div>';
         var stickerHtml = item.sticker
           ? '<div class="baby-sticker" data-imgkey="' + item.sticker + '" onclick="event.stopPropagation();triggerImgUpload(\'' + item.sticker + '\')"><span>' + item.sIcon + '</span><small>' + item.sLabel + '</small></div>'
@@ -1693,39 +1681,56 @@
 
     function fetchWeather() {
       var g = document.getElementById("weatherGrid"), m = document.getElementById("weatherMeta");
-      var params = "current=temperature_2m,apparent_temperature&hourly=temperature_2m,apparent_temperature,precipitation_probability,snowfall&timezone=Asia%2FSeoul&forecast_days=2";
+      var seoulDates = [
+        { date: "2027-01-08", label: "1/8（五）首爾" },
+        { date: "2027-01-09", label: "1/9（六）首爾" },
+        { date: "2027-01-10", label: "1/10（日）首爾" }
+      ];
+      var mokpoDates = [
+        { date: "2027-01-11", label: "1/11（一）木浦" }
+      ];
+      var seoulParams = "hourly=temperature_2m,apparent_temperature,precipitation_probability,snowfall&timezone=Asia%2FSeoul&start_date=2027-01-08&end_date=2027-01-10";
+      var mokpoParams = "hourly=temperature_2m,apparent_temperature,precipitation_probability,snowfall&timezone=Asia%2FSeoul&start_date=2027-01-11&end_date=2027-01-11";
+      function makeDateCard(label, h, datePrefix, fallbackTemp, fallbackApp, fallbackSnow) {
+        var tempVals = [], appVals = [], snowVals = [];
+        (h.time || []).forEach(function(t, i) {
+          if (t.indexOf(datePrefix) === 0) {
+            if (typeof h.temperature_2m[i] === "number") tempVals.push(h.temperature_2m[i]);
+            if (typeof h.apparent_temperature[i] === "number") appVals.push(h.apparent_temperature[i]);
+            if (h.snowfall) snowVals.push(h.snowfall[i] || 0);
+          }
+        });
+        var minT = tempVals.length ? Math.round(Math.min.apply(null, tempVals)) : null;
+        var maxT = tempVals.length ? Math.round(Math.max.apply(null, tempVals)) : null;
+        var minApp = appVals.length ? Math.round(Math.min.apply(null, appVals)) : fallbackApp;
+        var maxApp = appVals.length ? Math.round(Math.max.apply(null, appVals)) : fallbackApp + 4;
+        var maxSnow = snowVals.length ? Math.max.apply(null, snowVals) : fallbackSnow;
+        var tempText = (minT !== null && maxT !== null) ? (minT + "°C ~ " + maxT + "°C") : fallbackTemp;
+        var appText = tempVals.length ? ("體感 " + minApp + "°C ~ " + maxApp + "°C") : ("體感參考 " + fallbackApp + "°C ~ " + (fallbackApp + 4) + "°C");
+        var advice = getOutfitAdvice(minApp, maxSnow);
+        return '<div class="weather-box">' +
+          '<div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>' + label + '（每 2 小時）</strong><span class="weather-temp" style="font-size:24px;">' + tempText + '</span></div>' +
+          '<div>' + appText + '</div>' +
+          '<div class="weather-outfit">🧥 建議穿著：' + advice + '</div>' +
+          build2HourTimeline(h, datePrefix) +
+        '</div>';
+      }
       Promise.all([
-        fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&" + params).then(function(r){ return r.json(); }),
-        fetch("https://api.open-meteo.com/v1/forecast?latitude=34.8118&longitude=126.3922&" + params).then(function(r){ return r.json(); })
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&" + seoulParams).then(function(r){ return r.json(); }),
+        fetch("https://api.open-meteo.com/v1/forecast?latitude=34.8118&longitude=126.3922&" + mokpoParams).then(function(r){ return r.json(); })
       ]).then(function(res) {
         var s = res[0], mk = res[1];
-        var todayPrefix = (s.current && s.current.time ? s.current.time : new Date().toISOString()).slice(0, 10);
-        function makeCityCard(name, data) {
-          var h = data.hourly || {};
-          var appVals = [], snowVals = [];
-          (h.time || []).forEach(function(t, i) {
-            if (t.indexOf(todayPrefix) === 0) {
-              if (typeof h.apparent_temperature[i] === "number") appVals.push(h.apparent_temperature[i]);
-              if (h.snowfall) snowVals.push(h.snowfall[i] || 0);
-            }
-          });
-          var minApp = appVals.length ? Math.min.apply(null, appVals) : Math.round(data.current.apparent_temperature);
-          var maxSnow = snowVals.length ? Math.max.apply(null, snowVals) : 0;
-          var advice = getOutfitAdvice(minApp, maxSnow);
-          return '<div class="weather-box">' +
-            '<div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>' + name + '（每 2 小時）</strong><span class="weather-temp">' + Math.round(data.current.temperature_2m) + '°C</span></div>' +
-            '<div>目前體感 ' + Math.round(data.current.apparent_temperature) + '°C</div>' +
-            '<div class="weather-outfit">🧥 建議穿著：' + advice + '</div>' +
-            build2HourTimeline(h, todayPrefix) +
-          '</div>';
-        }
-        g.innerHTML = makeCityCard("首爾", s) + makeCityCard("木浦", mk);
-        m.textContent = "已更新（" + todayPrefix + " 每 2 小時）：" + new Date().toLocaleTimeString("zh-TW");
+        var html = "";
+        seoulDates.forEach(function(d) { html += makeDateCard(d.label, s.hourly || {}, d.date, "-8°C ~ 1°C", -13, 1); });
+        mokpoDates.forEach(function(d) { html += makeDateCard(d.label, mk.hourly || {}, d.date, "-2°C ~ 5°C", -6, 0); });
+        g.innerHTML = html;
+        m.textContent = "已更新（1/8–1/10 首爾、1/11 木浦 每 2 小時）：" + new Date().toLocaleTimeString("zh-TW");
       }).catch(function() {
-        g.innerHTML =
-          '<div class="weather-box"><div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>首爾（每 2 小時參考）</strong><span class="weather-temp">-8°C ~ 1°C</span></div><div>體感參考 -13°C ~ -3°C</div><div class="weather-outfit">🧥 建議穿著：' + getOutfitAdvice(-9, 1) + '</div>' + build2HourTimeline({}, "") + '</div>' +
-          '<div class="weather-box"><div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>木浦（每 2 小時參考）</strong><span class="weather-temp">-2°C ~ 5°C</span></div><div>體感參考 -6°C ~ 3°C</div><div class="weather-outfit">🧥 建議穿著：' + getOutfitAdvice(-6, 0) + '</div>' + build2HourTimeline({}, "") + '</div>';
-        m.textContent = "離線顯示每 2 小時參考值";
+        var html = "";
+        seoulDates.forEach(function(d) { html += makeDateCard(d.label, {}, d.date, "-8°C ~ 1°C", -13, 1); });
+        mokpoDates.forEach(function(d) { html += makeDateCard(d.label, {}, d.date, "-2°C ~ 5°C", -6, 0); });
+        g.innerHTML = html;
+        m.textContent = "離線顯示每 2 小時參考值（1/8–1/10 首爾、1/11 木浦）";
       });
     }
 
