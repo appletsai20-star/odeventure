@@ -773,7 +773,7 @@
     <!-- 1/11 -->
     <section class="page-panel" id="panel-day4">
       <div style="text-align:center; margin-bottom:12px;">
-        <span style="font-size:20px; font-weight:900; padding:10px 24px; background:#FFF8DB; border:2px solid #FFD233; border-radius:999px; color:#7A5800; display:inline-flex; align-items:center; gap:6px;">☀️ 東海小時候的木浦・溫暖的海 🌊</span>
+        <span style="font-size:20px; font-weight:900; padding:10px 24px; background:#FFF8DB; border:2px solid #FFD233; border-radius:999px; color:#7A5800; display:inline-flex; align-items:center; gap:6px;">☀️木浦-東海的家鄉・溫暖的太陽與海 🌊</span>
       </div>
       <div class="theme-photo-wrap">
         <div class="theme-photo-banner" data-imgkey="theme_day4" onclick="triggerImgUpload('theme_day4')" data-label="第四天主題照"></div>
@@ -1367,9 +1367,10 @@
 
       var yeonnamData = [
         { label: "Cafe Layered 연남", q: "레이어드 연남", hours: "10:00–22:00", dish: "司康、早午餐拼盤", rev: "연남 레이어드 후기" },
-        { label: "브런치가 Brunchga", q: "브런치가 연남", hours: "09:30–18:00", dish: "歐姆蛋、法式吐司", rev: "" },
-        { label: "오파토 Opatto", q: "오파토 연남", hours: "09:00–21:00", dish: "鹽麵包早午餐盤", rev: "" },
-        { label: "테일러커피 연남 Tailor Coffee", q: "테일러커피 연남", hours: "11:00–22:00", dish: "維也納咖啡、輕食", rev: "" }
+        { label: "Brunchga브런치가 ", q: "브런치가 연남", hours: "09:30–18:00", dish: "歐姆蛋、法式吐司", rev: "" },
+        { label: "Pat a cake 延南店팻어케이크 연남점", q: "오파토 연남", hours: "12:00 – 21:00（最後點餐 20:30)", dish: "草莓與清爽鮮奶油的切片蛋糕", rev: "" },
+        { label: "Opatto오파토 ", q: "오파토 연남", hours: "09:00–21:00", dish: "鹽麵包早午餐盤", rev: "" },
+        { label: "Tailor Coffee테일러커피 연남 ", q: "테일러커피 연남", hours: "11:00–22:00", dish: "維也納咖啡、輕食", rev: "" }
       ];
       document.getElementById("yeonnamBrunchTbody").innerHTML = yeonnamData.map(function(it) {
         var rBtn = it.rev ? '<a class="btn-link review" target="_blank" rel="noopener" href="' + naverReviewUrl(it.rev) + '">食記</a>' : "";
