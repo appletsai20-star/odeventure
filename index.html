@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🍎 蘋果和🍓包子首爾追星之旅｜D&amp;E 15週年的冒險之旅</title>
+  <title>🍎 蘋果和🍓包子首爾看赫海｜D&amp;E 15/15 ODEVENTURE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -526,8 +526,8 @@
           <span class="poster-badge">更換海報</span>
         </div>
         <div>
-          <div class="hero-badge">💙 SUPER JUNIOR-D&amp;E 15th · <span class="num">2027/1/8（五）– 1/12（二）</span></div>
-          <h1><span>🍎 蘋果和🍓</span><span class="bao-slot" data-size="lg"></span><span>包子首爾追星之旅</span></h1>
+          <div class="hero-badge">💙 SUPER JUNIOR-D&amp;E 15th · <span class="num">2027/1/8 Fri.– 1/11 Mon.</span></div>
+          <h1><span>🍎 蘋果和🍓</span><span class="bao-slot" data-size="lg"></span><span>包子首爾看赫海</span></h1>
         </div>
       </div>
       <div class="hero-mascots">
@@ -545,11 +545,11 @@
     <div class="tabs" id="tabBar">
       <button class="tab-btn active" data-tab="overview">🏠 總覽</button>
       <button class="tab-btn" data-tab="checklist">🎒 清單</button>
-      <button class="tab-btn" data-tab="day1">🌙 1/8 抵達夜</button>
+      <button class="tab-btn" data-tab="day1">🌙 1/8 抵達之夜</button>
       <button class="tab-btn" data-tab="day2">🎤 1/9 D1演唱會</button>
       <button class="tab-btn" data-tab="day3">🎤 1/10 D2演唱會</button>
-      <button class="tab-btn" data-tab="day4">🌊 1/11 木浦</button>
-      <button class="tab-btn" data-tab="day5">🚗 1/12 接送</button>
+      <button class="tab-btn" data-tab="day4">🌊 1/11 木浦看海</button>
+      <button class="tab-btn" data-tab="day5">🚗 1/12 回家</button>
       <button class="tab-btn ledger-tab" data-tab="ledger">💰 記帳與分帳</button>
     </div>
     <div class="action-btns">
@@ -1365,16 +1365,16 @@
         return '<tr><td><strong>' + it.label + '</strong><br /><small>' + it.sub + '</small></td><td>' + it.hours + '</td><td>' + it.dish + '</td><td><a class="btn-link naver" target="_blank" rel="noopener" href="' + naverUrl(it.sub) + '">NAVER</a></td></tr>';
       }).join("");
 
-      var yeonnamData = [
-        { label: "Cafe Layered 연남", q: "레이어드 연남", hours: "10:00–22:00", dish: "司康、早午餐拼盤", rev: "연남 레이어드 후기" },
-        { label: "Brunchga브런치가 ", q: "브런치가 연남", hours: "09:30–18:00", dish: "歐姆蛋、法式吐司", rev: "" },
-        { label: "Pat a cake 延南店팻어케이크 연남점", q: "오파토 연남", hours: "12:00 – 21:00（最後點餐 20:30)", dish: "草莓與清爽鮮奶油的切片蛋糕", rev: "" },
-        { label: "Opatto오파토 ", q: "오파토 연남", hours: "09:00–21:00", dish: "鹽麵包早午餐盤", rev: "" },
-        { label: "Tailor Coffee테일러커피 연남 ", q: "테일러커피 연남", hours: "11:00–22:00", dish: "維也納咖啡、輕食", rev: "" }
+var yeonnamData = [
+        { label: "Cafe Layered 연남", walk: "距飯店步行約 10–12 分", q: "레이어드 연남", hours: "10:00–22:00", dish: "司康、早午餐拼盤", rev: "연남 레이어드 후기" },
+        { label: "Brunchga 브런치가", walk: "距飯店步行約 12–15 分", q: "브런치가 연남", hours: "09:30–18:00", dish: "歐姆蛋、法式吐司", rev: "" },
+        { label: "Pat a cake 延南店 팻어케이크 연남점", walk: "距飯店步行約 12–14 分", q: "팻어케이크 연남점", hours: "12:00–21:00（最後點餐 20:30）", dish: "草莓與清爽鮮奶油的切片蛋糕", rev: "" },
+        { label: "Opatto 오파토", walk: "距飯店步行約 13–15 分", q: "오파토 연남", hours: "09:00–21:00", dish: "鹽麵包早午餐盤", rev: "" },
+        { label: "Tailor Coffee 테일러커피 연남", walk: "距飯店步行約 10–12 分", q: "테일러커피 연남", hours: "11:00–22:00", dish: "維也納咖啡、輕食", rev: "" }
       ];
       document.getElementById("yeonnamBrunchTbody").innerHTML = yeonnamData.map(function(it) {
         var rBtn = it.rev ? '<a class="btn-link review" target="_blank" rel="noopener" href="' + naverReviewUrl(it.rev) + '">食記</a>' : "";
-        return '<tr><td><strong>' + it.label + '</strong></td><td>' + it.hours + '</td><td>' + it.dish + '</td><td>' + rBtn + '<a class="btn-link naver" target="_blank" rel="noopener" href="' + naverUrl(it.q) + '">NAVER</a></td></tr>';
+        return '<tr><td><strong>' + it.label + '</strong><br /><small style="color:var(--text-muted);">🚶 ' + it.walk + '</small></td><td>' + it.hours + '</td><td>' + it.dish + '</td><td>' + rBtn + '<a class="btn-link naver" target="_blank" rel="noopener" href="' + naverUrl(it.q) + '">NAVER</a></td></tr>';
       }).join("");
 
       var wantEat = [
