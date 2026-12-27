@@ -1714,7 +1714,7 @@ var yeonnamData = [
         var appText = tempVals.length ? ("體感 " + minApp + "°C ~ " + maxApp + "°C") : ("體感參考 " + fallbackApp + "°C ~ " + (fallbackApp + 4) + "°C");
         var advice = getOutfitAdvice(minApp, maxSnow);
         return '<div class="weather-box">' +
-          '<div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>' + label + '（每 2 小時）</strong><span class="weather-temp" style="font-size:24px;">' + tempText + '</span></div>' +
+       '<div style="display:flex;justify-content:space-between;align-items:baseline;"><strong>' + label + '</strong><span class="weather-temp" style="font-size:24px;">' + tempText + '</span></div>' +
           '<div>' + appText + '</div>' +
           '<div class="weather-outfit">🧥 建議穿著：' + advice + '</div>' +
           build2HourTimeline(h, datePrefix) +
